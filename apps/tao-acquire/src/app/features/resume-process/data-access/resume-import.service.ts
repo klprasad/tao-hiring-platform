@@ -61,12 +61,14 @@ export class ResumeImportService {
   resumeImportProgress(campaignId: string, importId: string): Observable<ResumeImportProgess> {
     return this.api.get<ResumeImportProgess>(
       `/api/campaigns/${campaignId}/resume-imports/${importId}/progress`,
+      { skipLoading: true },
     );
   }
 
   getResumeScreeningProgress(campaignId: string): Observable<ResumeScreeningProgress> {
     return this.api.get<ResumeScreeningProgress>(
       `/api/campaigns/${campaignId}/resume-screening/progress`,
+      { skipLoading: true },
     );
   }
 

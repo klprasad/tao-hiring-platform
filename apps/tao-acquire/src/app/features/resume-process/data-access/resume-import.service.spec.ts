@@ -80,8 +80,11 @@ describe('ResumeImportService', () => {
 
     expect(api.get).toHaveBeenCalledWith(
       '/api/campaigns/campaign-1/resume-imports/batch-1/progress',
+      { skipLoading: true },
     );
-    expect(api.get).toHaveBeenCalledWith('/api/campaigns/campaign-1/resume-screening/progress');
+    expect(api.get).toHaveBeenCalledWith('/api/campaigns/campaign-1/resume-screening/progress', {
+      skipLoading: true,
+    });
     expect(state.isUploading()).toBe(true);
     expect(state.isScreening()).toBe(false);
     expect(state.screeningProgress()?.isCompleted).toBe(true);

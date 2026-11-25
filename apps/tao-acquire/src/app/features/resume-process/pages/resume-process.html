@@ -66,11 +66,11 @@
             </dl>
           }
 
-          <div class="import-success__batch">
+          <!-- <div class="import-success__batch">
             <span>Import Batch ID</span>
 
             <strong>{{ id }}</strong>
-          </div>
+          </div> -->
         </div>
       </div>
     </tao-card>
@@ -99,7 +99,7 @@
 
           @if (screeningProgress(); as progress) {
             <p>
-              {{ progress.processedCandidates }} of {{ progress.totalCandidates }} candidates
+              {{ progress.completedCandidates }} of {{ progress.totalCandidates }} candidates
               processed
             </p>
 
