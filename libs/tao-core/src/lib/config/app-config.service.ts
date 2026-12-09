@@ -39,6 +39,10 @@ export class AppConfigService {
     return Math.max(0, this.config()?.maxAllowedWindowLeavePopups ?? 2);
   }
 
+  get submitAssessmentonWindowLeave(): boolean {
+    return this.config()?.submitAssessmentonWindowLeave ?? false;
+  }
+
   get value(): AppConfig {
     const config = this.config();
 

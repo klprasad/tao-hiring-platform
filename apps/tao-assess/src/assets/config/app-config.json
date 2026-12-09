@@ -1,5 +1,6 @@
 {
   "apiUrl": "https://localhost:44329",
   "allowCopyPaste": true,
-  "maxAllowedWindowLeavePopups": 2
+  "maxAllowedWindowLeavePopups": 2,
+  "submitAssessmentonWindowLeave": false
 }

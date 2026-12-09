@@ -30,8 +30,12 @@
         <p id="focus-warning-description">
           This assessment tab became hidden or lost focus. Please keep this window active while you
           complete your assessment. You may leave the assessment window up to
-          {{ maxAllowedWindowLeavePopups }} times. If you exceed this limit, your assessment will be
-          submitted automatically.
+          {{ maxAllowedWindowLeavePopups }} times.
+          @if (submitAssessmentonWindowLeave) {
+            If you exceed this limit, your assessment will be submitted automatically.
+          } @else {
+            Please return to this tab to continue your assessment.
+          }
         </p>
         <button type="button" autofocus (click)="dismissFocusWarning()">
           Return to assessment

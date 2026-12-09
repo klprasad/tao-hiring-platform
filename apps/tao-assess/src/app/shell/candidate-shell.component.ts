@@ -25,6 +25,10 @@ export class CandidateShellComponent {
   readonly focusWarningCount = signal(0);
   readonly maxAllowedWindowLeavePopups = this.appConfig.maxAllowedWindowLeavePopups;
 
+  get submitAssessmentonWindowLeave(): boolean {
+    return this.appConfig.submitAssessmentonWindowLeave;
+  }
+
   private readonly handleWindowBlur = (): void => this.recordFocusLoss();
 
   private readonly handleWindowFocus = (): void => this.showWarningAfterFocusReturns();
@@ -63,9 +67,11 @@ export class CandidateShellComponent {
   }
 
   private recordFocusLoss(): void {
-    if (this.isAssessmentActive()) {
-      this.focusWarningPending.set(true);
+    if (!this.isAssessmentActive() || !this.appConfig.submitAssessmentonWindowLeave) {
+      return;
     }
+
+    this.focusWarningPending.set(true);
   }
 
   private showWarningAfterFocusReturns(): void {
@@ -74,7 +80,10 @@ export class CandidateShellComponent {
       const count = this.focusWarningCount() + 1;
       this.focusWarningCount.set(count);
 
-      if (count > this.appConfig.maxAllowedWindowLeavePopups) {
+      if (
+        count > this.appConfig.maxAllowedWindowLeavePopups &&
+        this.appConfig.submitAssessmentonWindowLeave
+      ) {
         this.sessionStore.submit();
         this.focusWarningVisible.set(false);
         void this.assessmentNavigation.submitted();
