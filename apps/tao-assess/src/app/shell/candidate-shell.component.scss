@@ -75,6 +75,19 @@
   padding: 32px 28px 48px;
 }
 
+.candidate-shell:has(tao-coding-workspace) .candidate-shell__content {
+  height: calc(100vh - 60px);
+  min-height: 0;
+  padding: 0;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.candidate-shell:has(tao-coding-workspace) tao-coding-workspace {
+  min-width: 0;
+  flex: 1;
+}
+
 .candidate-shell tao-theme-switcher {
   display: none;
 }
@@ -138,6 +151,10 @@
 
   .candidate-shell__content {
     padding: 24px 18px 36px;
+  }
+
+  .candidate-shell:has(tao-coding-workspace) .candidate-shell__content {
+    height: calc(100vh - 56px);
   }
 }
 

@@ -704,7 +704,6 @@
   gap: 10px;
   margin-top: 18px;
   padding-top: 16px;
-  border-top: 1px solid var(--mat-sys-outline-variant);
 }
 
 @media (max-width: 640px) {
@@ -724,5 +723,21 @@
 
   .answer__actions {
     flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 901px) {
+  .workspace {
+    width: min(1440px, 100%);
+  }
+
+  .workspace main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .workspace main {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

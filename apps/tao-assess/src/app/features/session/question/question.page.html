@@ -10,7 +10,13 @@
           {{ currentRoundName() }}
         </div>
 
-        <div class="question-position">Your current question</div>
+        <div class="question-position">
+          @if (totalQuestions() > 0) {
+            Question {{ currentQuestionNumber() }} of {{ totalQuestions() }}
+          } @else {
+            Your current question
+          }
+        </div>
       </div>
 
       <!-- =================================================== -->
@@ -70,7 +76,6 @@
 
               <div class="follow-ups__header">
                 <span class="eyebrow"> Follow-up Discussion </span>
-
               </div>
 
               <!-- Follow-up Questions -->
@@ -91,7 +96,6 @@
                         Answered
                       }
                     </span>
-
                   </div>
 
                   <!-- Question -->
