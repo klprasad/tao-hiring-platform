@@ -43,6 +43,16 @@ export class App {
       icon: 'reports',
     },
     {
+      label: 'ROI Analytics',
+      route: '/roi-analysis',
+      icon: 'monitoring',
+    },
+    {
+      label: 'ROI Settings',
+      route: '/roi-settings',
+      icon: 'settings',
+    },
+    {
       label: 'Campaigns',
       route: '/campaigns',
       icon: 'campaigns',

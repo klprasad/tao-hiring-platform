@@ -14,7 +14,11 @@ import { API_RESPONSE_ERROR_NOTIFIER } from './api-response';
 import { AppConfigService } from '../config/app-config.service';
 import { SKIP_LOADING } from '../http/http-context.tokens';
 
-type ApiClientResponse<T> = T extends { success: boolean; data: infer TData } ? TData : T;
+type ApiClientResponse<T> = T extends { success: boolean; data: infer TData }
+  ? TData
+  : T extends { value: infer TValue }
+    ? TValue
+    : T;
 
 /**
  * Generic options supported by all API requests.
@@ -142,6 +146,10 @@ export class ApiClientService {
 
   private unwrapResponse<TResponse>(response: TResponse): ApiClientResponse<TResponse> {
     if (!response || typeof response !== 'object' || !('success' in response)) {
+      if (response && typeof response === 'object' && 'value' in response) {
+        return (response as { value: unknown }).value as ApiClientResponse<TResponse>;
+      }
+
       return response as ApiClientResponse<TResponse>;
     }
 

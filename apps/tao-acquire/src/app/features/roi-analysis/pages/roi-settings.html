@@ -1,0 +1,205 @@
+<main class="settings-page">
+  <tao-page-header
+    kicker="TAO Acquire / ROI Analytics"
+    title="ROI Settings"
+    description="Configure organization-level assumptions used in ROI calculations."
+  />
+
+  <nav class="settings-tabs" role="tablist" aria-label="ROI settings sections">
+    <button
+      type="button"
+      role="tab"
+      class="settings-tab"
+      [class.settings-tab--active]="activeTab() === 0"
+      [attr.aria-selected]="activeTab() === 0"
+      [attr.tabindex]="activeTab() === 0 ? 0 : -1"
+      (click)="setTab(0)"
+    >
+      <mat-icon aria-hidden="true">tune</mat-icon>
+      General Settings
+    </button>
+    <button
+      type="button"
+      role="tab"
+      class="settings-tab"
+      [class.settings-tab--active]="activeTab() === 1"
+      [attr.aria-selected]="activeTab() === 1"
+      [attr.tabindex]="activeTab() === 1 ? 0 : -1"
+      (click)="setTab(1)"
+    >
+      <mat-icon aria-hidden="true">bar_chart</mat-icon>
+      Activity Benchmarks
+    </button>
+  </nav>
+
+  @if (activeTab() === 0) {
+    <section class="settings-content" role="tabpanel" aria-label="General settings">
+      @if (settingsLoading()) {
+        <p class="state-message" role="status">Loading ROI settings...</p>
+      } @else if (settingsError() && !settingsLoaded()) {
+        <p class="state-message state-message--error" role="alert">{{ settingsError() }}</p>
+      } @else {
+        <tao-card title="General Settings">
+          <form [formGroup]="settingsForm" (ngSubmit)="saveSettings()">
+            <div class="general-layout">
+              <div class="general-fields">
+                <tao-input
+                  label="Hourly Labour Cost"
+                  type="number"
+                  suffix="/ hour"
+                  placeholder="Enter hourly labour cost"
+                  [labelAbove]="true"
+                  [required]="true"
+                  formControlName="hourlyLabourCost"
+                />
+                <tao-select
+                  label="Currency"
+                  [labelAbove]="true"
+                  [options]="currencyOptions"
+                  [optionLabel]="currencyLabel"
+                  [optionValue]="currencyValue"
+                  formControlName="currencyCode"
+                />
+              </div>
+              <aside class="settings-note">
+                <mat-icon aria-hidden="true">info</mat-icon>
+                <p>
+                  These settings are used across all ROI calculations for your organization. Changes
+                  apply to subsequent calculations.
+                </p>
+              </aside>
+            </div>
+            @if (settingsError()) {
+              <p class="form-message form-message--error" role="alert">{{ settingsError() }}</p>
+            }
+            @if (settingsMessage()) {
+              <p class="form-message" role="status">{{ settingsMessage() }}</p>
+            }
+            <div class="form-actions">
+              <tao-button
+                label="Cancel"
+                appearance="outlined"
+                color="basic"
+                (click)="resetSettings()"
+              />
+              <tao-button
+                label="Save Changes"
+                icon="save"
+                type="submit"
+                color="primary"
+                [loading]="settingsSaving()"
+              />
+            </div>
+          </form>
+        </tao-card>
+      }
+    </section>
+  }
+
+  @if (activeTab() === 1) {
+    <section class="settings-content" role="tabpanel" aria-label="Activity benchmarks">
+      @if (benchmarksLoading()) {
+        <p class="state-message" role="status">Loading activity benchmarks...</p>
+      } @else if (benchmarksError() && benchmarkForms().length === 0) {
+        <p class="state-message state-message--error" role="alert">{{ benchmarksError() }}</p>
+      } @else {
+        <tao-card title="Activity Benchmarks">
+          <p class="section-description">
+            Configure time assumptions for manual (without TAO) and TAO-assisted processes.
+          </p>
+          @if (benchmarkForms().length) {
+            <div class="benchmark-table-wrap">
+              <table class="benchmark-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Activity</th>
+                    <th scope="col">Manual Time (minutes)</th>
+                    <th scope="col">TAO Time (minutes)</th>
+                    <th scope="col">Enabled</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (
+                    benchmark of benchmarkForms();
+                    track benchmark.controls.activityCode.value
+                  ) {
+                    <tr [formGroup]="benchmark">
+                      <th scope="row">
+                        <span class="activity-name">{{
+                          benchmark.controls.activityName.value
+                        }}</span>
+                        <small>{{ benchmark.controls.activityCode.value }}</small>
+                      </th>
+                      <td>
+                        <tao-input
+                          [label]="benchmark.controls.activityName.value + ' manual minutes'"
+                          type="number"
+                          [labelAbove]="true"
+                          [required]="true"
+                          formControlName="manualBaselineMinutes"
+                        />
+                      </td>
+                      <td>
+                        <tao-input
+                          [label]="benchmark.controls.activityName.value + ' TAO minutes'"
+                          type="number"
+                          [labelAbove]="true"
+                          [required]="true"
+                          formControlName="taoAssistedMinutes"
+                        />
+                      </td>
+                      <td>
+                        <label class="enabled-control">
+                          <input
+                            type="checkbox"
+                            formControlName="isEnabled"
+                            [attr.aria-label]="'Enable ' + benchmark.controls.activityName.value"
+                          />
+                          <span>{{
+                            benchmark.controls.isEnabled.value ? 'Enabled' : 'Disabled'
+                          }}</span>
+                        </label>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <p class="state-message">No activity benchmarks were returned.</p>
+          }
+          <aside class="settings-note settings-note--inline">
+            <mat-icon aria-hidden="true">info</mat-icon>
+            <p>
+              Benchmarks define the average time taken per activity. Only enabled activities are
+              included in ROI calculations.
+            </p>
+          </aside>
+          @if (benchmarksError()) {
+            <p class="form-message form-message--error" role="alert">{{ benchmarksError() }}</p>
+          }
+          @if (benchmarksMessage()) {
+            <p class="form-message" role="status">{{ benchmarksMessage() }}</p>
+          }
+          <div class="form-actions">
+            <tao-button
+              label="Cancel"
+              appearance="outlined"
+              color="basic"
+              (click)="resetBenchmarks()"
+              [disabled]="benchmarksSaving()"
+            />
+            <tao-button
+              label="Save Changes"
+              icon="save"
+              color="primary"
+              (click)="saveBenchmarks()"
+              [loading]="benchmarksSaving()"
+              [disabled]="benchmarksSaving() || benchmarkForms().length === 0"
+            />
+          </div>
+        </tao-card>
+      }
+    </section>
+  }
+</main>

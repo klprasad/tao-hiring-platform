@@ -119,6 +119,18 @@ export const routes: Routes = [
       import('./features/reports/pages/reports').then((module) => module.Reports),
   },
   {
+    path: 'roi-analysis',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/roi-analysis/pages/roi-analysis').then((module) => module.RoiAnalysis),
+  },
+  {
+    path: 'roi-settings',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/roi-analysis/pages/roi-settings').then((module) => module.RoiSettings),
+  },
+  {
     path: 'no-access',
     loadComponent: () => import('./features/no-access/no-access').then((m) => m.NoAccess),
   },

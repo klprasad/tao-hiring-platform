@@ -46,6 +46,18 @@ describe('ApiClientService', () => {
     expect(response).toEqual({ id: 1 });
   });
 
+  it('returns the value from a value-envelope response', () => {
+    let response: unknown;
+
+    apiClient.get('/resource').subscribe((result) => (response = result));
+    httpTestingController.expectOne('https://api.test/resource').flush({
+      value: { id: 1 },
+      message: 'Loaded',
+    });
+
+    expect(response).toEqual({ id: 1 });
+  });
+
   it('shows the API message as a success toast for a null data response', () => {
     let response: unknown;
 

@@ -1,0 +1,271 @@
+:host {
+  display: block;
+  color: #17243a;
+}
+
+.settings-page {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  padding: 28px 30px 48px;
+}
+
+.settings-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 22px;
+  border-bottom: 1px solid #e4e9f1;
+}
+
+.settings-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #66748a;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.settings-tab mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.settings-tab:hover,
+.settings-tab--active {
+  color: #5542c5;
+}
+
+.settings-tab--active {
+  border-bottom-color: #6554d9;
+  font-weight: 700;
+}
+
+.settings-tab:focus-visible {
+  outline: 2px solid #6554d9;
+  outline-offset: -3px;
+}
+
+.settings-content {
+  max-width: 1080px;
+}
+
+.settings-content tao-card {
+  display: block;
+}
+
+.general-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: 24px;
+  align-items: center;
+  padding: 4px 0 12px;
+}
+
+.general-fields {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(190px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.settings-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e3e3fb;
+  border-radius: 8px;
+  background: #f5f5ff;
+  color: #515f86;
+}
+
+.settings-note mat-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: #5542c5;
+  font-size: 18px;
+}
+
+.settings-note p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.settings-note--inline {
+  margin-top: 16px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e9edf3;
+}
+
+.form-message,
+.state-message {
+  margin: 12px 0 0;
+  color: #28774f;
+  font-size: 12px;
+}
+
+.state-message {
+  margin: 0;
+  padding: 26px 18px;
+  border: 1px solid #e5eaf2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.form-message--error,
+.state-message--error {
+  color: #a33a3a;
+}
+
+.section-description {
+  margin: -4px 0 14px;
+  color: #6d7b90;
+  font-size: 12px;
+}
+
+.benchmark-table-wrap {
+  overflow-x: auto;
+}
+
+.benchmark-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.benchmark-table th,
+.benchmark-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #edf0f5;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.benchmark-table thead th {
+  background: #f6f7fb;
+  color: #6c788d;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.benchmark-table thead th:first-child {
+  width: 29%;
+}
+
+.benchmark-table thead th:nth-child(2),
+.benchmark-table thead th:nth-child(3) {
+  width: 25%;
+}
+
+.benchmark-table thead th:last-child {
+  width: 21%;
+}
+
+.benchmark-table tbody th {
+  color: #27354b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.benchmark-table tbody th small {
+  display: block;
+  margin-top: 4px;
+  color: #8793a5;
+  font-size: 10px;
+  font-weight: 450;
+}
+
+.benchmark-table tao-input {
+  display: block;
+  min-width: 100px;
+}
+
+.enabled-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #47556d;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.enabled-control input {
+  width: 34px;
+  height: 19px;
+  margin: 0;
+  appearance: none;
+  border: 1px solid #aeb8c8;
+  border-radius: 99px;
+  background: #dce1e9;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.enabled-control input::before {
+  display: block;
+  width: 13px;
+  height: 13px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(25 38 59 / 22%);
+  content: "";
+  transition: transform 140ms ease;
+}
+
+.enabled-control input:checked {
+  border-color: #6554d9;
+  background: #6554d9;
+}
+
+.enabled-control input:checked::before {
+  transform: translateX(15px);
+}
+
+.enabled-control input:focus-visible {
+  outline: 2px solid #6554d9;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .settings-page {
+    padding: 20px 16px 36px;
+  }
+
+  .general-layout,
+  .general-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .benchmark-table {
+    min-width: 760px;
+  }
+
+  .settings-tabs {
+    overflow-x: auto;
+  }
+
+  .settings-tab {
+    flex: 0 0 auto;
+  }
+}

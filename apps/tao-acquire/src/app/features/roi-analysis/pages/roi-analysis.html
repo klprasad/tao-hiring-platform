@@ -1,0 +1,492 @@
+<main class="roi-page">
+  <tao-page-header
+    kicker="TAO Acquire / Insights"
+    title="Recruitment ROI"
+    description="Measure the business impact and return on your AI-assisted hiring."
+  >
+    <div class="page-actions">
+      <tao-select
+        aria-label="Reporting period"
+        [formControl]="selectedRange"
+        [options]="dateRanges"
+        [optionLabel]="rangeLabel"
+        [optionValue]="rangeValue"
+        [labelAbove]="true"
+      />
+      <tao-button label="Export" icon="download" appearance="outlined" (click)="exportReport()" />
+    </div>
+  </tao-page-header>
+
+  <nav class="roi-tabs" role="tablist" aria-label="ROI analytics views">
+    @for (tab of tabs; track tab; let index = $index) {
+      <button
+        type="button"
+        role="tab"
+        class="roi-tab"
+        [class.roi-tab--active]="activeTab() === index"
+        [attr.aria-selected]="activeTab() === index"
+        [attr.tabindex]="activeTab() === index ? 0 : -1"
+        (click)="setTab(index)"
+      >
+        <mat-icon aria-hidden="true">{{
+          index === 0
+            ? 'account_balance'
+            : index === 1
+              ? 'bar_chart'
+              : index === 2
+                ? 'work_outline'
+                : 'person_outline'
+        }}</mat-icon>
+        {{ tab }}
+      </button>
+    }
+  </nav>
+
+  @if (activeTab() === 0) {
+    @if (organizationLoading()) {
+      <p class="data-state" role="status">Loading organization ROI data...</p>
+    } @else if (organizationError()) {
+      <p class="data-state data-state--error" role="alert">{{ organizationError() }}</p>
+    } @else if (organization()) {
+      <section class="view-heading" aria-labelledby="view-title">
+        <div>
+          <h2 id="view-title">Organisation ROI Overview</h2>
+          <p>
+            {{ organization()!.from }} <span>•</span> {{ organization()!.to }} ·
+            {{ organization()!.currencyCode }}
+          </p>
+        </div>
+        <span class="period-status"
+          ><mat-icon aria-hidden="true">{{
+            organization()!.isCostEstimateComplete ? 'check_circle' : 'info'
+          }}</mat-icon>
+          {{
+            organization()!.isCostEstimateComplete
+              ? 'AI cost data complete'
+              : 'AI cost data incomplete'
+          }}</span
+        >
+      </section>
+
+      <section class="metric-grid" aria-label="Recruitment performance">
+        @for (metric of metrics(); track metric.label) {
+          <tao-card>
+            <div class="metric-card">
+              <span class="metric-icon" [class]="'metric-icon metric-icon--' + metric.tone"
+                ><mat-icon aria-hidden="true">{{ metric.icon }}</mat-icon></span
+              >
+              <div>
+                <span class="metric-label">{{ metric.label }}</span
+                ><strong>{{ metric.value }}</strong
+                ><small>{{ metric.note }}</small>
+              </div>
+            </div>
+          </tao-card>
+        }
+      </section>
+
+      <section class="summary-grid" aria-label="Return and AI usage summary">
+        <tao-card title="ROI Summary">
+          <div class="summary-values">
+            <div>
+              <span>Labour value saved</span
+              ><strong>{{ formatCurrency(organization()!.labourValueSaved) }}</strong>
+              <small
+                >{{ formatNumber(organization()!.estimatedHoursSaved) }} hours saved ·
+                {{ formatCurrency(organization()!.hourlyLabourCost) }}/hour</small
+              >
+            </div>
+            <div>
+              <span>AI expenditure</span
+              ><strong>{{ formatCurrency(organization()!.aiExpenditure) }}</strong>
+            </div>
+            <div class="positive-value">
+              <span>Estimated net value</span
+              ><strong>{{ formatCurrency(organization()!.estimatedNetValue) }}</strong>
+            </div>
+            <div class="positive-value">
+              <span>Estimated ROI</span
+              ><strong>{{
+                organization()!.estimatedRoiPercentage === null
+                  ? 'Unavailable'
+                  : formatNumber(organization()!.estimatedRoiPercentage) + '%'
+              }}</strong>
+            </div>
+          </div>
+        </tao-card>
+        <tao-card title="Cost &amp; Usage">
+          <div class="usage-values">
+            <div>
+              <span>Total tokens</span
+              ><strong>{{ formatNumber(organization()!.totalTokens) }}</strong>
+            </div>
+            <div>
+              <span>Input tokens</span
+              ><strong>{{ formatNumber(organization()!.inputTokens) }}</strong>
+            </div>
+            <div>
+              <span>Output tokens</span
+              ><strong>{{ formatNumber(organization()!.outputTokens) }}</strong>
+            </div>
+            <div>
+              <span>Missing tokens / AI costs</span
+              ><strong
+                >{{ formatNumber(organization()!.missingTokenCount) }} /
+                {{ formatNumber(organization()!.missingAiCostCount) }}</strong
+              >
+            </div>
+            <div>
+              <span>Unsupported currency events</span
+              ><strong>{{ formatNumber(organization()!.unsupportedCurrencyEventCount) }}</strong>
+            </div>
+          </div>
+        </tao-card>
+      </section>
+
+      <section class="analysis-grid">
+        <tao-card title="Labour Value vs AI Expenditure">
+          <tao-empty-state
+            title="Trend data unavailable"
+            message="The overview endpoint returns totals for the selected period, but no monthly history for the chart."
+          />
+        </tao-card>
+        <tao-card title="ROI by Activity">
+          @if (activityRows().length) {
+            <tao-data-table
+              [columns]="activityColumns"
+              [rows]="activityRows()"
+              [config]="compactTable"
+            />
+          } @else {
+            <tao-empty-state
+              title="No activity breakdown"
+              message="The API returned no activity records for this period."
+            />
+          }
+        </tao-card>
+      </section>
+    } @else {
+      <tao-empty-state
+        title="No overview data"
+        message="No organization ROI data was returned for this period."
+      />
+    }
+  }
+
+  @if (activeTab() === 1) {
+    <section class="view-heading" aria-labelledby="view-title">
+      <div>
+        <h2 id="view-title">Campaign Comparison</h2>
+        <p>Compare recruitment efficiency and ROI across campaigns.</p>
+      </div>
+    </section>
+    <tao-empty-state
+      title="Campaign comparison unavailable"
+      message="The ROI API currently exposes organization totals but no campaign-level ROI comparison endpoint."
+    />
+  }
+
+  @if (activeTab() === 2) {
+    <section class="view-heading" aria-labelledby="view-title">
+      <div>
+        <h2 id="view-title">Campaign Details</h2>
+        <p>Campaign-level ROI and activity breakdown.</p>
+      </div>
+    </section>
+    <tao-empty-state
+      title="Campaign details unavailable"
+      message="No campaign ROI detail endpoint is currently available to populate this view."
+    />
+  }
+
+  @if (activeTab() === 3) {
+    @if (candidateLoading()) {
+      <p class="data-state" role="status">Loading candidate ROI and AI usage...</p>
+    } @else if (candidate()) {
+      <section class="candidate-profile">
+        <p class="candidate-breadcrumb">
+          Candidates <span aria-hidden="true">›</span> Application
+          {{ candidate()!.candidateApplicationId.slice(0, 8) }}
+        </p>
+        <div class="candidate-profile__main">
+          <span class="candidate-avatar" aria-hidden="true">{{
+            candidate()!.candidateName.charAt(0)
+          }}</span>
+          <div class="candidate-profile__identity">
+            <h2>{{ candidate()!.candidateName }}</h2>
+            <p>
+              {{ candidate()!.email }} <span aria-hidden="true">•</span> Application
+              {{ candidate()!.candidateApplicationId.slice(0, 8) }}
+            </p>
+          </div>
+          <div class="candidate-profile__badges">
+            <span class="candidate-badge candidate-badge--recommended">
+              <mat-icon aria-hidden="true">{{
+                candidate()!.screening.latestIsRecommended ? 'check_circle' : 'info'
+              }}</mat-icon>
+              {{ recommendationLabel(candidate()!.screening.latestIsRecommended) }}
+            </span>
+            <span class="candidate-badge candidate-badge--roi">
+              ROI:
+              {{
+                candidate()!.estimatedRoiPercentage === null
+                  ? 'Unavailable'
+                  : formatNumber(candidate()!.estimatedRoiPercentage) + '%'
+              }}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <nav class="candidate-tabs" role="tablist" aria-label="Candidate ROI sections">
+        @for (tab of candidateTabs; track tab; let index = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="candidate-tab"
+            [class.candidate-tab--active]="activeCandidateTab() === index"
+            [attr.aria-selected]="activeCandidateTab() === index"
+            [attr.tabindex]="activeCandidateTab() === index ? 0 : -1"
+            (click)="setCandidateTab(index)"
+          >
+            {{ tab }}
+          </button>
+        }
+      </nav>
+
+      @if (activeCandidateTab() === 0) {
+        <section class="candidate-overview-grid" aria-label="Candidate ROI overview">
+          <tao-card title="Candidate Summary">
+            <dl class="candidate-summary-list">
+              <div>
+                <dt>Invitations sent</dt>
+                <dd>{{ candidate()!.invitations.invitationsSent }}</dd>
+              </div>
+              <div>
+                <dt>Invitations accepted</dt>
+                <dd>{{ candidate()!.invitations.invitationsAccepted }}</dd>
+              </div>
+              <div>
+                <dt>Resume screened</dt>
+                <dd>
+                  {{ candidate()!.screening.wasScreenedInPeriod ? 'Yes' : 'No'
+                  }}<small>{{
+                    candidate()!.screening.lastScreenedOn
+                      ? formatDate(candidate()!.screening.lastScreenedOn)
+                      : 'Date unavailable'
+                  }}</small>
+                </dd>
+              </div>
+              <div>
+                <dt>Match percentage</dt>
+                <dd>
+                  {{
+                    candidate()!.screening.latestMatchPercentage === null
+                      ? 'Unavailable'
+                      : candidate()!.screening.latestMatchPercentage + '%'
+                  }}
+                </dd>
+              </div>
+              <div>
+                <dt>Recommended</dt>
+                <dd>{{ recommendationLabel(candidate()!.screening.latestIsRecommended) }}</dd>
+              </div>
+              <div>
+                <dt>Assessments completed</dt>
+                <dd>{{ candidate()!.assessment.sessionsCompleted }}</dd>
+              </div>
+              <div>
+                <dt>Final score</dt>
+                <dd>
+                  {{
+                    candidate()!.assessment.latestScore === null
+                      ? 'Unavailable'
+                      : candidate()!.assessment.latestScore + '%'
+                  }}
+                </dd>
+              </div>
+            </dl>
+          </tao-card>
+
+          <tao-card title="ROI Impact (Estimated)">
+            <dl class="candidate-impact-list">
+              <div>
+                <dt>Hours saved</dt>
+                <dd>{{ formatNumber(candidate()!.estimatedHoursSaved) }} h</dd>
+              </div>
+              <div>
+                <dt>Labour value saved</dt>
+                <dd>
+                  {{ formatCurrency(candidate()!.labourValueSaved, candidate()!.currencyCode) }}
+                </dd>
+              </div>
+              <div>
+                <dt>AI cost</dt>
+                <dd>{{ formatCurrency(candidate()!.aiExpenditure, candidate()!.currencyCode) }}</dd>
+              </div>
+              <div>
+                <dt>Net value</dt>
+                <dd>
+                  {{ formatCurrency(candidate()!.estimatedNetValue, candidate()!.currencyCode) }}
+                </dd>
+              </div>
+              <div class="candidate-impact-list__roi">
+                <dt>ROI</dt>
+                <dd>
+                  {{
+                    candidate()!.estimatedRoiPercentage === null
+                      ? 'Unavailable'
+                      : formatNumber(candidate()!.estimatedRoiPercentage) + '%'
+                  }}
+                </dd>
+              </div>
+            </dl>
+            @if (
+              !candidate()!.isCostEstimateComplete || candidate()!.unsupportedCurrencyEventCount > 0
+            ) {
+              <p class="candidate-cost-note" role="note">
+                Cost estimate incomplete ·
+                {{ candidate()!.unsupportedCurrencyEventCount }} unsupported currency events
+              </p>
+            }
+          </tao-card>
+
+          <tao-card title="Activity Timeline">
+            @if (candidateTimeline().length) {
+              <ol class="candidate-timeline">
+                @for (event of candidateTimeline(); track event.title + event.occurredAt) {
+                  <li class="candidate-timeline__item">
+                    <span
+                      class="candidate-timeline__icon"
+                      [class]="'candidate-timeline__icon candidate-timeline__icon--' + event.tone"
+                    >
+                      <mat-icon aria-hidden="true">{{ event.icon }}</mat-icon>
+                    </span>
+                    <div class="candidate-timeline__copy">
+                      <strong>{{ event.title }}</strong>
+                      <span>{{ event.detail }}</span>
+                      <time [attr.datetime]="event.occurredAt">{{
+                        formatDate(event.occurredAt)
+                      }}</time>
+                    </div>
+                  </li>
+                }
+              </ol>
+            } @else {
+              <tao-empty-state
+                title="No timeline events"
+                message="No timestamped candidate activities were returned."
+              />
+            }
+          </tao-card>
+        </section>
+      }
+
+      @if (activeCandidateTab() === 1) {
+        <tao-card title="AI Usage Timeline">
+          @if (usageError()) {
+            <p class="data-state data-state--error" role="alert">{{ usageError() }}</p>
+          } @else if (candidateUsage().length) {
+            <tao-data-table
+              [columns]="usageColumns"
+              [rows]="candidateUsage()"
+              [config]="usageTable"
+            />
+          } @else {
+            <tao-empty-state
+              title="No AI usage records"
+              message="No AI usage events were returned for this candidate and period."
+            />
+          }
+        </tao-card>
+      }
+
+      @if (activeCandidateTab() === 2) {
+        <section class="assessment-overview">
+          <div class="assessment-metrics" aria-label="Assessment summary">
+            <tao-card
+              ><span>Sessions started</span
+              ><strong>{{ candidate()!.assessment.sessionsStarted }}</strong></tao-card
+            >
+            <tao-card
+              ><span>Sessions completed</span
+              ><strong>{{ candidate()!.assessment.sessionsCompleted }}</strong></tao-card
+            >
+            <tao-card
+              ><span>Evaluations generated</span
+              ><strong>{{ candidate()!.assessment.evaluationsGenerated }}</strong></tao-card
+            >
+            <tao-card
+              ><span>Latest score</span
+              ><strong>{{
+                candidate()!.assessment.latestScore === null
+                  ? 'Unavailable'
+                  : candidate()!.assessment.latestScore
+              }}</strong></tao-card
+            >
+          </div>
+          <tao-card title="Assessment Sessions">
+            @if (assessmentRows().length) {
+              <tao-data-table
+                [columns]="assessmentColumns"
+                [rows]="assessmentRows()"
+                [config]="compactTable"
+              />
+            } @else {
+              <tao-empty-state
+                title="No assessment sessions"
+                message="No assessment sessions were returned for this candidate."
+              />
+            }
+          </tao-card>
+        </section>
+      }
+
+      @if (activeCandidateTab() === 3) {
+        <tao-card title="Candidate Details">
+          <dl class="candidate-details-grid">
+            <div>
+              <dt>Candidate name</dt>
+              <dd>{{ candidate()!.candidateName }}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>{{ candidate()!.email }}</dd>
+            </div>
+            <div>
+              <dt>Current company</dt>
+              <dd>{{ candidate()!.currentCompany ?? 'Unavailable' }}</dd>
+            </div>
+            <div>
+              <dt>Current location</dt>
+              <dd>{{ candidate()!.currentLocation ?? 'Unavailable' }}</dd>
+            </div>
+            <div>
+              <dt>Candidate application ID</dt>
+              <dd>{{ candidate()!.candidateApplicationId }}</dd>
+            </div>
+            <div>
+              <dt>Campaign ID</dt>
+              <dd>{{ candidate()!.campaignId }}</dd>
+            </div>
+            <div>
+              <dt>Resume uploaded</dt>
+              <dd>{{ formatDate(candidate()!.resumeUploadedOn) }}</dd>
+            </div>
+            <div>
+              <dt>Reporting period</dt>
+              <dd>{{ candidate()!.from }} – {{ candidate()!.to }}</dd>
+            </div>
+          </dl>
+        </tao-card>
+      }
+    } @else if (candidateError()) {
+      <p class="data-state data-state--error" role="alert">{{ candidateError() }}</p>
+    } @else {
+      <tao-empty-state
+        title="Candidate data unavailable"
+        message="The candidate ROI endpoint returned no data for this application and period."
+      />
+    }
+  }
+</main>

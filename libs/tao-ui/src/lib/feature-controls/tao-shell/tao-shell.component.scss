@@ -893,6 +893,12 @@ nav a.nav-item.active:not(.child-nav-item):hover {
 .nav-icon-reports::before {
   content: "query_stats";
 }
+.nav-icon-monitoring::before {
+  content: "monitoring";
+}
+.nav-icon-settings::before {
+  content: "settings";
+}
 .nav-icon-invitations::before {
   content: "mail_outline";
 }
