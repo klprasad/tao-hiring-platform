@@ -1,6 +1,7 @@
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { catchError, EMPTY, of } from 'rxjs';
 
 import { TaoButtonComponent } from '@tao/ui';
@@ -12,9 +13,8 @@ type CandidateFilter = 'all' | 'recommended' | 'rejected';
 
 @Component({
   selector: 'tao-candidates',
-  imports: [TaoButtonComponent],
+  imports: [TaoButtonComponent, MatIconModule],
   templateUrl: './candidates.html',
-  styleUrl: './candidates.scss',
 })
 export class Candidates implements OnInit {
   private readonly route = inject(ActivatedRoute);

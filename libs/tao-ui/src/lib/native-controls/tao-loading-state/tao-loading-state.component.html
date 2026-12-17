@@ -1,8 +1,18 @@
 @if (loading()) {
-  <div class="loading-overlay" role="status" aria-live="polite" aria-label="Loading">
-    <div class="loading-container">
-      <span class="spinner" aria-hidden="true"></span>
-      <span class="loading-label">{{ label() }}</span>
+  <div
+    class="loading-overlay pointer-events-auto fixed inset-0 z-[9999] flex items-center justify-center bg-[rgb(15_23_42_/_18%)] backdrop-blur-sm"
+    role="status"
+    aria-live="polite"
+    aria-label="Loading"
+  >
+    <div
+      class="loading-container flex items-center justify-center gap-3 rounded-[14px] border border-[var(--tao-border)] bg-[var(--tao-surface)] px-5 py-3.5 text-[13px] font-medium text-[var(--tao-text-secondary)] shadow-[var(--tao-shadow-lg)]"
+    >
+      <span
+        class="spinner size-[18px] shrink-0 animate-spin rounded-full border-2 border-[var(--tao-surface-sunken)] border-t-[var(--tao-primary)]"
+        aria-hidden="true"
+      ></span>
+      <span class="loading-label whitespace-nowrap">{{ label() }}</span>
     </div>
   </div>
 }

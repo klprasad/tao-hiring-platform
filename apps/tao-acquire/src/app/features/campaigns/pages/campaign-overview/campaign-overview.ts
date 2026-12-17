@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { MatIconModule } from '@angular/material/icon';
-import { TaoButtonComponent, TaoCardComponent } from '@tao/ui';
+import { TaoButtonComponent } from '@tao/ui';
 import {
   CampaignVm,
   CampaignStepVm,
@@ -16,7 +16,7 @@ import { CampaignWorkflowVm } from '../../models/campaign-workflow.model';
 @Component({
   selector: 'tao-campaign-overview',
   standalone: true,
-  imports: [MatIconModule, TaoButtonComponent, TaoCardComponent],
+  imports: [MatIconModule, TaoButtonComponent],
   templateUrl: './campaign-overview.html',
   styleUrl: './campaign-overview.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

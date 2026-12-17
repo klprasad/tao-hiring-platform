@@ -1,631 +1,906 @@
-/* ================================================================
-   CAMPAIGN SUMMARY
-   ================================================================ */
-
-.campaign-summary {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 16px;
-
-  margin: 0;
-  padding: 4px 0;
+:host {
+  display: block;
+  color: #1e293b;
 }
 
-.campaign-summary-panel .campaign-summary {
-  grid-template-columns: 1fr;
-  gap: 10px;
+.campaign-overview {
+  --overview-ink: #0f172a;
+  --overview-muted: #64748b;
+  --overview-border: #e2e8f0;
+
+  width: min(100%, 1540px);
+  margin: 0 auto;
+  padding: 28px 30px 44px;
 }
 
-.summary-item {
-  display: flex;
-  flex-direction: column;
-
-  min-width: 0;
-
-  padding: 16px 18px;
-
-  border: 1px solid var(--mat-sys-outline-variant);
-
-  border-radius: var(--tao-radius-12px);
-
-  background: var(--mat-sys-surface-container-low);
-}
-
-/* Label */
-
-.summary-item dt {
-  display: flex;
-  align-items: center;
-
-  gap: 8px;
-
-  margin: 0 0 9px;
-
-  font-size: 12px;
-  font-weight: 600;
-
-  color: var(--mat-sys-on-surface-variant);
-
-  mat-icon {
-    width: 17px;
-    height: 17px;
-
-    font-size: 17px;
-
-    color: var(--mat-sys-primary);
-  }
-}
-
-/* Value */
-
-.summary-item dd {
-  margin: 0;
-
-  font-size: 15px;
-  font-weight: 600;
-
-  line-height: 1.4;
-
-  color: var(--mat-sys-on-surface);
-}
-
-/* ================================================================
-   RESPONSIVE
-   ================================================================ */
-
-@media (max-width: 800px) {
-  .campaign-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 520px) {
-  .campaign-summary {
-    grid-template-columns: 1fr;
-  }
-}
-.overview-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-
-  gap: 20px;
-
-  margin-top: 20px;
-  margin-bottom: 20px;
-}
-/* ================================================================
-   CAMPAIGN WORKFLOW
-   ================================================================ */
-
-.workflow {
-  width: 100%;
-}
-
-/* ================================================================
-   HEADER
-   ================================================================ */
-
-.section-header {
+.campaign-overview__header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-
   gap: 24px;
-
-  margin-bottom: 22px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--overview-border);
 }
 
-.section-header h2 {
-  margin: 0;
-
-  font-size: 22px;
-  line-height: 1.3;
-  font-weight: 650;
-
-  color: var(--mat-sys-on-surface);
-}
-
-.section-header p {
-  margin: 6px 0 0;
-
-  font-size: 13px;
-  line-height: 1.5;
-
-  color: var(--mat-sys-on-surface-variant);
-}
-
-.workflow-progress {
-  flex-shrink: 0;
-
-  padding: 7px 12px;
-
-  border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: var(--tao-radius-999px);
-
-  background: var(--mat-sys-surface-container-low);
-
-  font-size: 12px;
-  font-weight: 600;
-
-  color: var(--mat-sys-on-surface-variant);
-}
-
-/* ================================================================
-   WORKFLOW LIST
-   ================================================================ */
-
-.workflow-list {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 10px;
-
-  width: 100%;
-}
-
-/* ================================================================
-   WORKFLOW ITEM
-   ================================================================ */
-
-.workflow-item {
-  position: relative;
-
-  min-width: 0;
-}
-
-/* ================================================================
-   WORKFLOW STEP
-   ================================================================ */
-
-.workflow-step {
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-
-  width: 100%;
-  height: 174px;
-
-  padding: 20px 18px 16px;
-
-  border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: var(--tao-radius-10px);
-
-  background: var(--mat-sys-surface);
-
-  color: var(--mat-sys-on-surface);
-
-  text-align: left;
-
-  cursor: pointer;
-
-  transition:
-    border-color 160ms ease,
-    background-color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
-
-  box-sizing: border-box;
-
-  &:hover:not(:disabled) {
-    transform: translateY(-1px);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--mat-sys-primary);
-    outline-offset: 2px;
-  }
-}
-
-/* ================================================================
-   STATUS ICON
-   ================================================================ */
-
-.workflow-step__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 38px;
-  height: 38px;
-
-  flex: 0 0 38px;
-
-  margin-bottom: 15px;
-
-  border-radius: var(--tao-radius-50);
-
-  background: var(--mat-sys-surface-container-high);
-
-  color: var(--mat-sys-on-surface-variant);
-
-  mat-icon {
-    width: 20px;
-    height: 20px;
-
-    font-size: 20px;
-  }
-}
-
-/* ================================================================
-   CONTENT
-   ================================================================ */
-
-.workflow-step__content {
-  flex: 1;
-
-  min-width: 0;
-
-  padding-right: 20px;
-}
-
-.workflow-step__title {
-  margin-bottom: 7px;
-
-  font-size: 15px;
-  line-height: 1.3;
-
-  font-weight: 650;
-
-  color: var(--mat-sys-on-surface);
-}
-
-.workflow-step__description {
-  font-size: 12px;
-  line-height: 1.55;
-
-  color: var(--mat-sys-on-surface-variant);
-}
-
-/* ================================================================
-   ARROW
-   ================================================================ */
-
-.workflow-step__arrow {
-  position: absolute;
-
-  right: 12px;
-  bottom: 12px;
-
-  width: 18px;
-  height: 18px;
-
-  font-size: 18px;
-
-  color: var(--mat-sys-outline);
-
-  transition:
-    color 160ms ease,
-    transform 160ms ease;
-}
-
-.workflow-step:hover:not(:disabled) .workflow-step__arrow {
-  color: var(--mat-sys-primary);
-
-  transform: translateX(2px);
-}
-
-/* ================================================================
-   COMPLETED
-   ================================================================ */
-
-.workflow-step--completed {
-  background: color-mix(
-    in srgb,
-    var(--mat-sys-primary) var(--tao-workflow-completed-tint, 6%),
-    var(--mat-sys-surface)
-  );
-
-  border: 1px solid var(--mat-sys-primary);
-}
-
-.workflow-step--completed .workflow-step__icon {
-  background: var(--mat-sys-primary);
-  color: var(--tao-color-ffffff);
-}
-
-.workflow-step--completed .workflow-step__arrow {
-  color: var(--mat-sys-primary);
-}
-
-.workflow-step--completed .workflow-step__title {
-  color: var(--mat-sys-on-surface);
-}
-.workflow-step--completed:hover:not(:disabled) {
-  border-color: var(--mat-sys-primary);
-
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--mat-sys-primary) 10%, transparent);
-}
-/* ================================================================
-   ACTIVE
-   ================================================================ */
-
-.workflow-step--active {
-  border: 2px solid var(--mat-sys-primary);
-
-  background: var(--mat-sys-surface);
-
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--mat-sys-primary) 12%, transparent);
-}
-
-.workflow-step--active .workflow-step__icon {
-  background: var(--mat-sys-primary);
-
-  color: var(--mat-sys-on-primary);
-}
-
-.workflow-step--active .workflow-step__title {
-  color: var(--mat-sys-primary);
-}
-
-.workflow-step--active .workflow-step__arrow {
-  color: var(--mat-sys-primary);
-}
-.workflow-step--active:hover:not(:disabled) {
-  border-color: var(--mat-sys-primary);
-
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--mat-sys-primary) 10%, transparent);
-}
-/* ================================================================
-   NOT STARTED
-   ================================================================ */
-
-.workflow-step--disabled {
-  cursor: not-allowed;
-
-  background: var(--mat-sys-surface-container-low);
-
-  border-color: var(--mat-sys-outline-variant);
-}
-
-.workflow-step--disabled .workflow-step__icon {
-  background: var(--mat-sys-surface-container);
-
-  color: var(--mat-sys-outline);
-}
-
-.workflow-step--disabled .workflow-step__title,
-.workflow-step--disabled .workflow-step__description {
-  color: var(--mat-sys-on-surface-variant);
-
-  opacity: 0.65;
-}
-
-.workflow-step--disabled .workflow-step__arrow {
-  color: var(--mat-sys-outline);
-}
-
-/* ================================================================
-   RESPONSIVE
-   ================================================================ */
-
-@media (max-width: 1100px) {
-  .workflow-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 12px;
-  }
-
-  .workflow-step {
-    height: 165px;
-  }
-}
-
-@media (max-width: 700px) {
-  .campaign-overview-page .campaign-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .section-header {
-    align-items: flex-start;
-
-    flex-direction: column;
-
-    gap: 12px;
-  }
-
-  .workflow-list {
-    grid-template-columns: 1fr;
-
-    gap: 10px;
-  }
-
-  .workflow-step {
-    height: auto;
-    min-height: 120px;
-
-    padding: 16px;
-  }
-}
-
-/* TAO Acquire — enterprise workspace refinement */
-:host {
-  display: block;
-  color: #263449;
-}
-.page {
-  color: #263449;
-}
-.page h1,
-.campaign-header h1 {
-  color: #17243a;
-  letter-spacing: -0.025em;
-}
-.page h2,
-.page h3 {
-  color: #263449;
-  letter-spacing: -0.015em;
-}
-.page p,
-.page small {
-  color: #64748b;
-}
-.page tao-card,
-.campaign-list-card,
-.candidate-card {
-  display: block;
-}
-.page .campaign-list-card,
-.campaign-list-card {
-  background: #fff;
-  border: 1px solid #e5eaf2;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
-  overflow: hidden;
-}
-.page input:not([type="checkbox"]):not([type="radio"]),
-.page textarea,
-.page select,
-.search-control input {
-  border-color: #dbe3ee;
-  border-radius: 9px;
-  color: #263449;
-  background: #fff;
-}
-.page input:focus,
-.page textarea:focus,
-.page select:focus,
-.search-control:focus-within {
-  border-color: var(--mat-sys-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mat-sys-primary) 11%, transparent);
-  outline: none;
-}
-.page .search-control {
-  background: #fff;
-  border: 1px solid #dbe3ee;
-  border-radius: 9px;
-}
-.page .status,
-.page .campaign b,
-.page .report b {
-  border-radius: 999px;
-  font-weight: 650;
-}
-.page .candidate,
-.page .report,
-.page .attention,
-.page .campaign {
-  border-color: #edf1f6;
-}
-.page .avatar {
-  background: var(--mat-sys-primary-container);
-  color: #3858d8;
-  font-weight: 700;
-}
-.page .upload-area,
-.page .upload-area__content {
-  border-color: #cbd6f6;
-  background: #f8faff;
-  border-radius: 14px;
-}
-.page .upload-area__content:hover {
-  background: #f1f5ff;
-}
-.page .form-actions {
-  border-top: 1px solid #edf1f6;
-  padding-top: 18px;
-}
-.page .error,
-.page [role="alert"] {
-  border-radius: 10px;
-}
-.page .empty-state {
-  color: #8491a5;
-  padding: 36px 20px;
-  text-align: center;
-}
-.page .metrics {
-  gap: 16px;
-}
-.page .grid {
-  gap: 18px;
-}
-.page .metrics strong {
-  color: #17243a;
-  font-variant-numeric: tabular-nums;
-}
-.page .positive {
-  color: #16845a;
-}
-.page .screening-update {
-  padding: 10px 14px;
-  background: #f3f6ff;
-  border: 1px solid #e0e7ff;
-  border-radius: 9px;
-}
-
-/* Dashboard and recruiter workbench details */
-.metrics tao-card {
-  min-height: 112px;
-}
-.metrics tao-card strong {
-  color: #17243a;
-  font-size: 29px;
-  letter-spacing: -0.03em;
-}
-.grid tao-card,
-.campaign-list-card {
-  min-width: 0;
-}
-.campaign-header {
-  background: #fff;
-  border-color: #e5eaf2;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
-}
-.campaign-overview-page .campaign-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-width: 0;
-  margin-bottom: 20px;
-  padding: 18px 22px;
-}
-.campaign-header__main {
+.campaign-overview__title-row {
   display: flex;
   align-items: center;
   gap: 14px;
   min-width: 0;
 }
-.campaign-header__main > div {
+
+.campaign-overview__title-copy {
   min-width: 0;
 }
-.campaign-header .eyebrow {
-  margin: 0 0 6px;
-  color: #71809a;
+
+.campaign-overview__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
   font-size: 10px;
   font-weight: 750;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
 }
-.campaign-header h1 {
-  margin: 0;
-  color: #17243a;
-  font-size: 24px;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
+
+.campaign-overview__eyebrow mat-icon {
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+}
+
+.campaign-overview__header h1 {
+  margin: 7px 0 0;
+  color: var(--overview-ink);
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
-.campaign-mark {
-  background: var(--mat-sys-primary-container);
-  color: var(--mat-sys-primary);
-  border-radius: 12px;
+
+.campaign-overview__header p {
+  margin: 7px 0 0;
+  color: var(--overview-muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
-.campaign-list-card {
-  margin-top: 18px;
-}
-.candidate-card {
-  border-radius: 14px;
-}
-.candidate-info strong {
-  color: #263449;
+
+.campaign-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+  padding: 9px 13px;
+  border: 1px solid #bfdbfe;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11px;
   font-weight: 650;
+  line-height: 1.4;
 }
-.candidate-date {
-  color: #8491a5;
+
+.campaign-stage-pill__dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.campaign-stage-pill--pending {
+  border-color: #fcd9a5;
+  background: #fff7e8;
+  color: #9a5b08;
+}
+
+.campaign-stage-pill--pending .campaign-stage-pill__dot {
+  background: #d97706;
+}
+
+.campaign-progress {
+  padding: 18px 20px;
+  margin: 18px 0 16px;
+  border: 1px solid var(--overview-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 4%);
+}
+
+.campaign-progress__topline {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 11px;
+}
+
+.campaign-progress__topline p {
+  margin: 5px 0 0;
+  color: var(--overview-muted);
   font-size: 12px;
+}
+
+.campaign-progress__topline > strong {
+  color: var(--overview-ink);
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.campaign-progress__topline > strong span {
+  margin-left: 2px;
+  color: #64748b;
+  font-size: 16px;
+}
+
+.campaign-progress__track,
+.resume-progress__track {
+  overflow: hidden;
+  height: 8px;
+  border-radius: 99px;
+  background: #e2e8f0;
+}
+
+.campaign-progress__track > span,
+.resume-progress__track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #2563eb;
+  transition: width 350ms ease;
+}
+
+.campaign-progress__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 9px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.campaign-overview__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.34fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.workflow-section {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--overview-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 4%);
+}
+
+.workflow-section__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.workflow-section__heading h2,
+.campaign-details__header h2 {
+  margin: 6px 0 0;
+  color: var(--overview-ink);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.workflow-section__heading p {
+  margin: 6px 0 0;
+  color: var(--overview-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.workflow-count {
+  flex: 0 0 auto;
+  color: #64748b;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.workflow-count strong {
+  color: #1d4ed8;
+  font-weight: 750;
+}
+
+.workflow-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.workflow-list__item {
+  min-width: 0;
+}
+
+.workflow-step {
+  display: flex;
+  width: 100%;
+  min-height: 188px;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 17px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--overview-ink);
+  text-align: left;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.workflow-step:not(:disabled) {
+  cursor: pointer;
+}
+
+.workflow-step:not(:disabled):hover {
+  border-color: #93c5fd;
+  background: #f8fafc;
+  box-shadow: 0 5px 14px rgb(37 99 235 / 8%);
+}
+
+.workflow-step:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.workflow-step__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.workflow-step__identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.workflow-step__icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.workflow-step__icon mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+.workflow-step__icon--job-profile {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.workflow-step__icon--hiring-strategy {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.workflow-step__icon--assessment {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.workflow-step__icon--resume {
+  background: #cffafe;
+  color: #0e7490;
+}
+
+.workflow-step__icon--candidates {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.workflow-step__number {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.workflow-step__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.workflow-step__status mat-icon {
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+}
+
+.workflow-step__status--complete {
+  color: #15803d;
+}
+
+.workflow-step__status--active {
+  color: #b45309;
+}
+
+.workflow-step__title {
+  display: block;
+  min-width: 0;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.workflow-step__description {
+  display: block;
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.workflow-step__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 17px;
+  color: #1d4ed8;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.workflow-step__action mat-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  font-size: 16px;
+}
+
+.workflow-step--completed .workflow-step__number {
+  color: #1d4ed8;
+}
+
+.workflow-step--active {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.workflow-step--locked {
+  background: #f8fafc;
+  cursor: not-allowed;
+}
+
+.workflow-step--locked .workflow-step__title,
+.workflow-step--locked .workflow-step__description,
+.workflow-step--locked .workflow-step__action {
+  color: #94a3b8;
+}
+
+.campaign-details {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--overview-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 4%);
+}
+
+.campaign-details__header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.campaign-details__icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.campaign-details__icon mat-icon {
+  width: 19px;
+  height: 19px;
+  font-size: 19px;
+}
+
+.campaign-details__header h2 {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.campaign-details__list {
+  margin: 0;
+}
+
+.campaign-details__list > div {
+  padding: 13px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.campaign-details__list > div:last-child {
+  border-bottom: 0;
+}
+
+.campaign-details__list dt {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.campaign-details__list dd {
+  margin: 5px 0 0;
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.campaign-details__list dd span {
+  color: #64748b;
+  font-weight: 450;
+}
+
+.campaign-details__warning dd {
+  color: #9b4b28;
+}
+
+.resume-progress {
+  display: grid;
+  gap: 7px;
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.resume-progress__track {
+  height: 5px;
+}
+
+.campaign-overview__loading {
+  padding: 48px 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 1020px) {
+  .campaign-overview__content {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 14px;
+  }
+
+  .workflow-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .campaign-overview {
+    padding: 20px 22px 36px;
+  }
+
+  .campaign-overview__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .campaign-overview__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .campaign-details {
+    order: -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .campaign-overview {
+    padding: 18px 16px 30px;
+  }
+
+  .campaign-progress,
+  .workflow-section,
+  .campaign-details {
+    padding: 16px;
+  }
+
+  .campaign-overview__title-row {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .campaign-overview__header h1 {
+    font-size: 25px;
+  }
+
+  .campaign-stage-pill {
+    max-width: 100%;
+  }
+
+  .campaign-progress__foot {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .workflow-section__heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .workflow-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workflow-step {
+    min-height: 165px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaign-progress__track > span,
+  .resume-progress__track > span,
+  .workflow-step {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Campaign overview — v2
+   ========================================================================== */
+.campaign-overview {
+  --overview-ink: var(--tao-text);
+  --overview-muted: var(--tao-text-muted);
+  --overview-border: var(--tao-border);
+
+  width: 100%;
+  max-width: var(--tao-page-max-width);
+  padding: clamp(20px, 2.6vw, 34px) clamp(16px, 3vw, 40px) 56px;
+  color: var(--tao-text);
+}
+
+.campaign-overview__header {
+  align-items: flex-end;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--tao-border);
+}
+
+.campaign-overview__eyebrow {
+  color: var(--tao-primary-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.campaign-overview__header h1 {
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: clamp(24px, 2.3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.campaign-overview__header p {
+  color: var(--tao-text-muted);
+  font-size: 13.5px;
+}
+
+.campaign-stage-pill {
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--tao-primary-border);
+  border-radius: 999px;
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary-text);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.campaign-stage-pill__dot {
+  background: var(--tao-primary);
+}
+
+.campaign-stage-pill--pending {
+  border-color: var(--tao-warning-border);
+  background: var(--tao-warning-soft);
+  color: var(--tao-warning-text);
+}
+
+.campaign-stage-pill--pending .campaign-stage-pill__dot {
+  background: var(--tao-warning);
+}
+
+.campaign-progress {
+  margin: 20px 0 16px;
+  padding: 22px;
+  border: 1px solid var(--tao-border);
+  border-radius: var(--tao-radius-xl, 16px);
+  background: var(--tao-surface);
+  box-shadow: var(--tao-shadow-xs);
+}
+
+.campaign-progress__topline {
+  margin-bottom: 12px;
+}
+
+.campaign-progress__topline p {
+  color: var(--tao-text-muted);
+  font-size: 12.5px;
+}
+
+.campaign-progress__topline > strong {
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.campaign-progress__topline > strong span {
+  color: var(--tao-text-muted);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.campaign-progress__track,
+.resume-progress__track {
+  height: 6px;
+  background: var(--tao-surface-sunken);
+}
+
+.campaign-progress__track > span,
+.resume-progress__track > span {
+  background: var(--tao-primary-gradient);
+}
+
+.campaign-progress__foot {
+  margin-top: 10px;
+  color: var(--tao-text-muted);
+  font-size: 11.5px;
+}
+
+.campaign-overview__content {
+  gap: 18px;
+}
+
+.workflow-section,
+.campaign-details {
+  padding: 22px;
+  border: 1px solid var(--tao-border);
+  border-radius: var(--tao-radius-xl, 16px);
+  background: var(--tao-surface);
+  box-shadow: var(--tao-shadow-xs);
+}
+
+.workflow-section__heading h2,
+.campaign-details__header h2 {
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.workflow-section__heading p {
+  color: var(--tao-text-muted);
+  font-size: 12.5px;
+}
+
+.workflow-count {
+  color: var(--tao-text-muted);
+  font-size: 12px;
+}
+
+.workflow-count strong {
+  color: var(--tao-primary-text);
+  font-weight: 700;
+}
+
+.workflow-step {
+  border: 1px solid var(--tao-border);
+  border-radius: var(--tao-radius-lg, 12px);
+  background: var(--tao-surface);
+  transition:
+    border-color var(--tao-transition),
+    background-color var(--tao-transition),
+    box-shadow var(--tao-transition),
+    transform var(--tao-transition);
+}
+
+.workflow-step:not(:disabled):hover {
+  border-color: var(--tao-primary-border);
+  background: #fafbff;
+  box-shadow: var(--tao-shadow-md);
+  transform: translateY(-1px);
+}
+
+.workflow-step:focus-visible {
+  outline: 2px solid var(--tao-primary);
+  outline-offset: 2px;
+}
+
+.workflow-step__icon {
+  border-radius: 11px;
+}
+
+.workflow-step__icon--job-profile {
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary);
+}
+
+.workflow-step__icon--hiring-strategy {
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+
+.workflow-step__icon--assessment {
+  background: var(--tao-success-soft);
+  color: var(--tao-success);
+}
+
+.workflow-step__icon--resume {
+  background: var(--tao-warning-soft);
+  color: var(--tao-warning);
+}
+
+.workflow-step__icon--candidates {
+  background: var(--tao-info-soft);
+  color: var(--tao-info-text);
+}
+
+.workflow-step__number {
+  color: var(--tao-text-subtle);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.workflow-step__status {
+  color: var(--tao-text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.workflow-step__status--complete {
+  color: var(--tao-success-text);
+}
+
+.workflow-step__status--active {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary-text);
+}
+
+.workflow-step__title {
+  color: var(--tao-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.workflow-step__description {
+  color: var(--tao-text-muted);
+  font-size: 11.5px;
+}
+
+.workflow-step__action {
+  color: var(--tao-primary-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.workflow-step--completed .workflow-step__number {
+  color: var(--tao-primary-text);
+}
+
+.workflow-step--active {
+  border-color: var(--tao-primary-border);
+  background: var(--tao-primary-soft);
+}
+
+.workflow-step--locked {
+  background: var(--tao-surface-muted);
+}
+
+.workflow-step--locked .workflow-step__title,
+.workflow-step--locked .workflow-step__description,
+.workflow-step--locked .workflow-step__action {
+  color: var(--tao-text-subtle);
+}
+
+.campaign-details__header {
+  border-bottom: 1px solid var(--tao-border-subtle);
+}
+
+.campaign-details__icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 11px;
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary);
+}
+
+.campaign-details__list > div {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--tao-border-subtle);
+}
+
+.campaign-details__list dt {
+  color: var(--tao-text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.campaign-details__list dd {
+  color: var(--tao-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.campaign-details__list dd span {
+  color: var(--tao-text-muted);
+  font-weight: 400;
+}
+
+.campaign-details__warning dd {
+  color: var(--tao-warning-text);
+}
+
+.resume-progress {
+  color: var(--tao-text-muted);
+  font-size: 11px;
+}
+
+.campaign-overview__loading {
+  color: var(--tao-text-muted);
+}
+
+@media (max-width: 760px) {
+  .campaign-overview {
+    padding: 20px 18px 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .campaign-progress,
+  .workflow-section,
+  .campaign-details {
+    padding: 18px;
+  }
 }

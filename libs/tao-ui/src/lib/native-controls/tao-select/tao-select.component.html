@@ -10,7 +10,7 @@
 
 <mat-form-field
   appearance="outline"
-  class="field"
+  class="field tao-select-field"
   [class.field--label-above]="labelAbove()"
   [class.mat-form-field-invalid]="
     ngControl?.invalid && (ngControl?.touched || ngControl?.dirty || showErrors())
@@ -27,6 +27,7 @@
   }
 
   <mat-select
+    panelClass="tao-select-panel"
     [errorStateMatcher]="errorStateMatcher"
     [multiple]="multiple()"
     [value]="value"

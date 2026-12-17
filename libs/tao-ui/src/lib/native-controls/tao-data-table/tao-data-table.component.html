@@ -1,7 +1,8 @@
 <div
-  class="table-container"
+  class="table-container tao-table"
   [class.table-container--compact]="config().density === 'compact'"
   [class.table-container--loading]="config().loading"
+  [class.table-container--sticky-header]="config().stickyHeader"
 >
   <div class="table-scroll">
     <table

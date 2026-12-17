@@ -471,3 +471,154 @@
 :host ::ng-deep .field .mat-mdc-text-field-wrapper {
   border-radius: 9px;
 }
+
+/* ==========================================================================
+   TAO input v2
+   ========================================================================== */
+:host {
+  font-family: var(--tao-font-family);
+}
+
+.field-label {
+  margin: 0 0 7px;
+  color: var(--tao-text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.required-mark {
+  color: var(--tao-error);
+}
+
+:host ::ng-deep .field .mat-mdc-text-field-wrapper {
+  height: var(--tao-control-height, 40px);
+  min-height: var(--tao-control-height, 40px);
+  border-radius: var(--tao-radius-md, 10px);
+  background: var(--tao-surface);
+  transition:
+    box-shadow var(--tao-transition-fast),
+    background-color var(--tao-transition-fast);
+}
+
+:host ::ng-deep .field .mat-mdc-form-field-flex,
+:host ::ng-deep .field .mat-mdc-form-field-infix,
+:host ::ng-deep .field.field--label-above .mat-mdc-form-field-infix {
+  height: var(--tao-control-height, 40px);
+  min-height: var(--tao-control-height, 40px);
+}
+
+:host ::ng-deep .field:not(.field--label-above) input.mat-mdc-input-element,
+:host ::ng-deep .field.field--label-above input.mat-mdc-input-element {
+  height: var(--tao-control-height, 40px);
+  padding: 0 12px;
+  color: var(--tao-text);
+  font-family: var(--tao-font-family);
+  font-size: 13.5px;
+  font-weight: 450;
+  line-height: normal;
+}
+
+:host
+  ::ng-deep
+  .field:not(.field--label-above)
+  .mdc-floating-label:not(.mdc-floating-label--float-above) {
+  top: 20px !important;
+}
+
+/*
+ * Only the outer corners are rounded. The notch and the inner edges of the
+ * leading/trailing pieces must stay square, otherwise the outline breaks
+ * into three separate rounded pieces inside the control.
+ */
+:host ::ng-deep .field .mdc-notched-outline__leading {
+  border-radius: var(--tao-radius-md, 10px) 0 0 var(--tao-radius-md, 10px);
+}
+
+:host ::ng-deep .field .mdc-notched-outline__notch {
+  border-radius: 0;
+}
+
+:host ::ng-deep .field .mdc-notched-outline__trailing {
+  border-radius: 0 var(--tao-radius-md, 10px) var(--tao-radius-md, 10px) 0;
+}
+
+:host ::ng-deep .field .mdc-notched-outline__leading,
+:host ::ng-deep .field .mdc-notched-outline__notch,
+:host ::ng-deep .field .mdc-notched-outline__trailing {
+  border-color: var(--tao-border) !important;
+  transition: border-color var(--tao-transition-fast);
+}
+
+:host ::ng-deep .field:not(.mat-focused):hover .mdc-notched-outline__leading,
+:host ::ng-deep .field:not(.mat-focused):hover .mdc-notched-outline__notch,
+:host ::ng-deep .field:not(.mat-focused):hover .mdc-notched-outline__trailing {
+  border-color: var(--tao-border-strong) !important;
+}
+
+:host ::ng-deep .field.mat-focused .mdc-notched-outline__leading,
+:host ::ng-deep .field.mat-focused .mdc-notched-outline__notch,
+:host ::ng-deep .field.mat-focused .mdc-notched-outline__trailing {
+  border-color: var(--tao-primary) !important;
+  border-width: 1px !important;
+}
+
+:host ::ng-deep .field.mat-focused .mat-mdc-text-field-wrapper {
+  box-shadow: var(--tao-shadow-focus);
+}
+
+:host ::ng-deep .field.mat-focused .mdc-floating-label--float-above {
+  color: var(--tao-primary);
+}
+
+:host ::ng-deep .field.mat-form-field-invalid .mdc-notched-outline__leading,
+:host ::ng-deep .field.mat-form-field-invalid .mdc-notched-outline__notch,
+:host ::ng-deep .field.mat-form-field-invalid .mdc-notched-outline__trailing {
+  border-color: var(--tao-error) !important;
+}
+
+.field-error {
+  margin: 6px 2px 0;
+  color: var(--tao-error-text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   TAO input v2 — error state, number input and alignment pass
+   Keep invalid styling consistent whether the field is focused or not.
+   ========================================================================== */
+
+/*
+ * Hide the browser's native number steppers; they clash with the
+ * outlined design-system fields.
+ */
+:host ::ng-deep input.mat-mdc-input-element[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+:host ::ng-deep input.mat-mdc-input-element[type="number"]::-webkit-outer-spin-button,
+:host ::ng-deep input.mat-mdc-input-element[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/*
+ * Error state wins over the focus state (border, label and ring).
+ */
+:host ::ng-deep .field.mat-form-field-invalid .mdc-notched-outline__leading,
+:host ::ng-deep .field.mat-form-field-invalid .mdc-notched-outline__notch,
+:host ::ng-deep .field.mat-form-field-invalid .mdc-notched-outline__trailing {
+  border-color: var(--tao-error) !important;
+}
+
+:host ::ng-deep .field.mat-form-field-invalid .mdc-floating-label,
+:host ::ng-deep .field.mat-form-field-invalid.mat-focused .mdc-floating-label--float-above,
+:host ::ng-deep .field.mat-form-field-invalid .mdc-floating-label--float-above {
+  color: var(--tao-error-text) !important;
+}
+
+:host ::ng-deep .field.mat-form-field-invalid.mat-focused .mat-mdc-text-field-wrapper {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tao-error) 16%, transparent);
+}

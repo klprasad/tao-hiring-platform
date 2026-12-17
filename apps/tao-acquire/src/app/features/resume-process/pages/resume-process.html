@@ -1,9 +1,27 @@
 <section class="resume-workspace">
-  <header class="resume-workspace__hero">
-    <div>
-      <span class="workspace-kicker">CAMPAIGN WORKFLOW / CANDIDATE INTAKE</span>
-      <h1>Import resumes</h1>
-      <p>Add candidate documents to this campaign for screening.</p>
+  <header class="workspace-hero">
+    <span class="workspace-hero__glow" aria-hidden="true"></span>
+    <div class="workspace-hero__top">
+      <div class="workspace-hero__copy">
+        <span class="workspace-hero__icon" aria-hidden="true"
+          ><mat-icon>upload_file</mat-icon></span
+        >
+        <div class="workspace-hero__text">
+          <span class="workspace-hero__eyebrow">
+            <span class="workspace-hero__dot" aria-hidden="true"></span>
+            CAMPAIGN WORKFLOW / CANDIDATE INTAKE
+          </span>
+          <h1>Import resumes</h1>
+          <p>Add candidate documents to this campaign for screening.</p>
+        </div>
+      </div>
+
+      <div class="workspace-hero__actions">
+        <span class="workspace-hero__status">
+          <mat-icon aria-hidden="true">cloud_upload</mat-icon>
+          Up to {{ maxFiles }} files · 10 MB each
+        </span>
+      </div>
     </div>
   </header>
 

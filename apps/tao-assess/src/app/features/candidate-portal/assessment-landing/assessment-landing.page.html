@@ -1,17 +1,117 @@
 @if (landing(); as assessment) {
-  <section class="assessment-overview-layout">
-    <main class="assessment-overview-main">
-      <span class="eyebrow">YOUR ASSESSMENT</span>
-      <h1>{{ assessment.roleTitle }}</h1>
-      <p class="org">{{ assessment.organizationName }} · Estimated duration {{ assessment.durationMinutes }} minutes</p>
-      <section class="card round-list"><header class="candidate-section-heading"><div><h2>Assessment structure</h2><p>A guided sequence of assessment rounds</p></div><span class="round-total">{{ assessment.rounds.length }} rounds</span></header>
-        @for (round of assessment.rounds; track round.id) {
-          <article class="round"><div class="round__number">{{ round.order.toString().padStart(2, '0') }}</div><div class="round__body"><strong>{{ round.name }}</strong><span>{{ round.durationMinutes }} minutes</span></div><mat-icon>chevron_right</mat-icon></article>
-        }
+  <main
+    class="mx-auto grid w-full max-w-6xl items-start gap-5 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:px-8"
+  >
+    <div class="min-w-0">
+      <span
+        class="mb-2 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-tao-primary"
+      >
+        <span aria-hidden="true" class="size-1.5 rounded-full bg-tao-primary"></span>
+        YOUR ASSESSMENT
+      </span>
+      <h1 class="text-2xl font-semibold text-tao-ink sm:text-[30px]">{{ assessment.roleTitle }}</h1>
+      <p class="mt-2 text-sm leading-6 text-tao-muted">
+        {{ assessment.organizationName }} <span aria-hidden="true">·</span> Estimated duration
+        {{ assessment.durationMinutes }} minutes
+      </p>
+
+      <section
+        class="mt-6 rounded-lg border border-tao-border bg-tao-surface p-5 shadow-sm sm:p-6"
+        aria-labelledby="assessment-structure-title"
+      >
+        <header class="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="assessment-structure-title" class="text-base font-semibold text-tao-ink">
+              Assessment structure
+            </h2>
+            <p class="mt-1 text-xs text-tao-muted">A guided sequence of assessment rounds</p>
+          </div>
+          <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-800">
+            {{ assessment.rounds.length }} rounds
+          </span>
+        </header>
+        <ol class="divide-y divide-slate-100" aria-label="Assessment rounds">
+          @for (round of assessment.rounds; track round.id) {
+            <li class="flex items-center gap-4 py-4">
+              <span
+                class="grid size-10 shrink-0 place-items-center rounded-lg bg-slate-100 text-xs font-semibold tabular-nums text-slate-700"
+              >
+                {{ round.order.toString().padStart(2, '0') }}
+              </span>
+              <span class="min-w-0 flex-1">
+                <strong class="block text-sm font-medium text-slate-800">{{ round.name }}</strong>
+                <small class="mt-1 block text-xs text-tao-muted"
+                  >{{ round.durationMinutes }} minutes</small
+                >
+              </span>
+              <mat-icon aria-hidden="true" class="text-slate-400">chevron_right</mat-icon>
+            </li>
+          }
+        </ol>
       </section>
-      <section class="card instructions"><h2>Before you begin</h2><p>Take a moment to review these instructions.</p><ul>@for (item of assessment.instructions; track item) { <li>{{ item }}</li> }</ul></section>
-      <div class="actions"><tao-button type="button" label="Continue" appearance="filled" color="primary" (click)="continue()" /></div>
-    </main>
-    <aside class="assessment-overview-aside"><span class="overview-aside__icon"><mat-icon>assignment_turned_in</mat-icon></span><h2>Prepare for a focused session</h2><p>Choose a quiet place, allow enough uninterrupted time and keep this browser window open while completing your assessment.</p><div class="overview-fact"><mat-icon>schedule</mat-icon><span><small>Estimated time</small><strong>{{ assessment.durationMinutes }} minutes</strong></span></div><div class="overview-fact"><mat-icon>layers</mat-icon><span><small>Assessment stages</small><strong>{{ assessment.rounds.length }} rounds</strong></span></div></aside>
-  </section>
+
+      <section
+        class="mt-4 rounded-lg border border-tao-border bg-tao-surface p-5 shadow-sm sm:p-6"
+        aria-labelledby="instructions-title"
+      >
+        <h2 id="instructions-title" class="text-base font-semibold text-tao-ink">
+          Before you begin
+        </h2>
+        <p class="mt-1 text-xs text-tao-muted">Take a moment to review these instructions.</p>
+        <ul class="mt-4 grid gap-3 pl-5 text-sm leading-6 text-slate-600 marker:text-blue-600">
+          @for (item of assessment.instructions; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+
+      <div class="mt-5 flex justify-end">
+        <tao-button
+          type="button"
+          label="Continue"
+          appearance="filled"
+          color="primary"
+          (click)="continue()"
+        />
+      </div>
+    </div>
+
+    <aside
+      class="rounded-lg border border-blue-200 bg-blue-50/60 p-5 sm:p-6 lg:sticky lg:top-6"
+      aria-labelledby="preparation-title"
+    >
+      <span
+        class="mb-4 grid size-10 place-items-center rounded-lg bg-white text-blue-700 shadow-sm"
+      >
+        <mat-icon aria-hidden="true">assignment_turned_in</mat-icon>
+      </span>
+      <h2 id="preparation-title" class="text-base font-semibold text-tao-ink">
+        Prepare for a focused session
+      </h2>
+      <p class="mt-2 text-sm leading-6 text-slate-600">
+        Choose a quiet place, allow enough uninterrupted time and keep this browser window open
+        while completing your assessment.
+      </p>
+      <dl class="mt-6 divide-y divide-blue-200/70 border-t border-blue-200/70">
+        <div class="flex items-center gap-3 py-4">
+          <mat-icon aria-hidden="true" class="text-blue-700">schedule</mat-icon>
+          <div>
+            <dt class="text-xs text-slate-500">Estimated time</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-800">
+              {{ assessment.durationMinutes }} minutes
+            </dd>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 py-4">
+          <mat-icon aria-hidden="true" class="text-blue-700">layers</mat-icon>
+          <div>
+            <dt class="text-xs text-slate-500">Assessment stages</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-800">
+              {{ assessment.rounds.length }} rounds
+            </dd>
+          </div>
+        </div>
+      </dl>
+    </aside>
+  </main>
 }

@@ -1,97 +1,209 @@
-<main class="page campaign-overview-page">
-  <header class="campaign-header">
-    <div class="campaign-header__main">
-      <tao-button
-        appearance="icon"
-        icon="arrow_back"
-        color="primary"
-        label="Back to Campaigns"
-        tooltip="Back to Campaigns"
-        (click)="backToCampaigns()"
-      >
-      </tao-button>
-      <div>
-        <div class="eyebrow">CAMPAIGN WORKSPACE</div>
-        <h1>{{ campaignWorkflow()?.campaignName }}</h1>
-      </div>
-    </div>
-    @if (campaignWorkflow(); as workflow) {
-      <span class="campaign-stage">{{ workflow.currentStage }}</span>
-    }
-  </header>
-
-  <div class="campaign-overview-grid">
-    <tao-card class="workflow-panel">
-      <section class="workflow">
-        <div class="section-header">
-          <div>
-            <span class="overview-kicker">CAMPAIGN PROGRESS</span>
-            <h2>Workflow</h2>
-            <p>Move through each stage to bring this role to completion.</p>
+<main class="campaign-overview">
+  @if (campaignWorkflow(); as workflow) {
+    <header class="workspace-hero">
+      <span class="workspace-hero__glow" aria-hidden="true"></span>
+      <div class="workspace-hero__top">
+        <div class="workspace-hero__copy">
+          <span class="workspace-hero__icon" aria-hidden="true"
+            ><mat-icon>work_outline</mat-icon></span
+          >
+          <div class="workspace-hero__text">
+            <span class="workspace-hero__eyebrow">
+              <span class="workspace-hero__dot" aria-hidden="true"></span>
+              CAMPAIGNS / OVERVIEW
+            </span>
+            <h1>{{ workflow.campaignName }}</h1>
+            <p>Track progress, review setup milestones and continue the hiring workflow.</p>
           </div>
-          <span class="workflow-progress">
-            {{ completedSteps() }} of {{ steps().length }} completed
+        </div>
+
+        <div class="workspace-hero__actions">
+          <span
+            class="workspace-hero__status"
+            [class.workspace-hero__status--success]="
+              !workflow.currentStage.toLowerCase().includes('pending')
+            "
+            [class.workspace-hero__status--warning]="
+              workflow.currentStage.toLowerCase().includes('pending')
+            "
+          >
+            <span class="workspace-hero__status-dot" aria-hidden="true"></span>
+            {{ workflow.currentStage }}
+          </span>
+
+          <tao-button
+            appearance="outlined"
+            icon="arrow_back"
+            label="Back to campaigns"
+            size="small"
+            (click)="backToCampaigns()"
+          />
+        </div>
+      </div>
+    </header>
+
+    <section class="campaign-progress" aria-label="Overall campaign progress">
+      <div class="campaign-progress__topline">
+        <div>
+          <span class="campaign-overview__eyebrow">OVERALL PROGRESS</span>
+          <p>Campaign completion</p>
+        </div>
+        <strong>{{ workflow.completionPercentage }}<span>%</span></strong>
+      </div>
+      <div
+        class="campaign-progress__track"
+        role="progressbar"
+        aria-label="Campaign completion"
+        [attr.aria-valuenow]="workflow.completionPercentage"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <span [style.width.%]="workflow.completionPercentage"></span>
+      </div>
+      <div class="campaign-progress__foot">
+        <span>{{ completedSteps() }} of {{ steps().length }} setup milestones complete</span>
+        <span>Current phase: {{ workflow.currentStage }}</span>
+      </div>
+    </section>
+
+    <div class="campaign-overview__content">
+      <section class="workflow-section" aria-labelledby="workflow-title">
+        <div class="workflow-section__heading">
+          <div>
+            <span class="campaign-overview__eyebrow">THE HIRING PLAN</span>
+            <h2 id="workflow-title">Setup milestones</h2>
+            <p>Open a completed or active milestone to review its details.</p>
+          </div>
+          <span class="workflow-count">
+            <strong>{{ completedSteps() }}</strong> / {{ steps().length }} complete
           </span>
         </div>
-        <div class="workflow-list">
-          @for (step of steps(); track step.id; let last = $last) {
-            <div class="workflow-item">
+
+        <ol class="workflow-list">
+          @for (step of steps(); track step.id; let index = $index) {
+            <li class="workflow-list__item">
               <button
                 class="workflow-step"
                 [class.workflow-step--completed]="step.status === 'completed'"
                 [class.workflow-step--active]="step.status === 'in-progress'"
-                [class.workflow-step--disabled]="step.status === 'not-started'"
+                [class.workflow-step--locked]="step.status === 'not-started'"
                 [disabled]="step.status === 'not-started'"
+                [attr.aria-label]="step.name + '. ' + step.description"
                 (click)="navigateToStep(step)"
               >
-                <div class="workflow-step__icon">
+                <span class="workflow-step__topline">
+                  <span class="workflow-step__number">{{
+                    (index + 1).toString().padStart(2, '0')
+                  }}</span>
                   @if (step.status === 'completed') {
-                    <mat-icon>check</mat-icon>
+                    <span class="workflow-step__status workflow-step__status--complete">
+                      <mat-icon aria-hidden="true">check</mat-icon>Complete
+                    </span>
                   } @else if (step.status === 'in-progress') {
-                    <mat-icon>arrow_forward</mat-icon>
+                    <span class="workflow-step__status workflow-step__status--active"
+                      >In progress</span
+                    >
                   } @else {
-                    <mat-icon>radio_button_unchecked</mat-icon>
+                    <span class="workflow-step__status">Up next</span>
                   }
-                </div>
-
-                <div class="workflow-step__content">
-                  <div class="workflow-step__title">{{ step.name }}</div>
-                  <div class="workflow-step__description">{{ step.description }}</div>
-                </div>
-                <mat-icon class="workflow-step__arrow"> chevron_right </mat-icon>
+                </span>
+                <span class="workflow-step__identity">
+                  <span
+                    class="workflow-step__icon"
+                    [class.workflow-step__icon--job-profile]="step.id === 'job-profile'"
+                    [class.workflow-step__icon--hiring-strategy]="step.id === 'hiring-strategy'"
+                    [class.workflow-step__icon--assessment]="step.id === 'assessment-strategy'"
+                    [class.workflow-step__icon--resume]="step.id === 'resume-imports'"
+                    [class.workflow-step__icon--candidates]="step.id === 'candidates'"
+                    aria-hidden="true"
+                  >
+                    @switch (step.id) {
+                      @case ('job-profile') {
+                        <mat-icon>work_outline</mat-icon>
+                      }
+                      @case ('hiring-strategy') {
+                        <mat-icon>tune</mat-icon>
+                      }
+                      @case ('assessment-strategy') {
+                        <mat-icon>fact_check</mat-icon>
+                      }
+                      @case ('resume-imports') {
+                        <mat-icon>upload_file</mat-icon>
+                      }
+                      @case ('candidates') {
+                        <mat-icon>groups</mat-icon>
+                      }
+                    }
+                  </span>
+                  <span class="workflow-step__title">{{ step.name }}</span>
+                </span>
+                <span class="workflow-step__description">{{ step.description }}</span>
+                <span class="workflow-step__action">
+                  {{
+                    step.status === 'not-started'
+                      ? 'Locked until earlier steps are complete'
+                      : 'Review step'
+                  }}
+                  @if (step.status !== 'not-started') {
+                    <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+                  }
+                </span>
               </button>
+            </li>
+          }
+        </ol>
+      </section>
 
-              @if (!last) {
-                <div
-                  class="workflow-connector"
-                  [class.workflow-connector--completed]="step.status === 'completed'"
-                ></div>
-              }
+      <aside class="campaign-details" aria-label="Campaign details">
+        <div class="campaign-details__header">
+          <span class="campaign-details__icon"
+            ><mat-icon aria-hidden="true">work_outline</mat-icon></span
+          >
+          <div>
+            <span class="campaign-overview__eyebrow">CAMPAIGN DETAILS</span>
+            <h2>At a glance</h2>
+          </div>
+        </div>
+
+        <dl class="campaign-details__list">
+          <div>
+            <dt>Current phase</dt>
+            <dd>{{ workflow.currentStage }}</dd>
+          </div>
+          <div>
+            <dt>Setup milestones</dt>
+            <dd>{{ completedSteps() }} of {{ steps().length }} complete</dd>
+          </div>
+          <div>
+            <dt>Resumes processed</dt>
+            <dd>
+              {{ workflow.successfulResumes }} <span>of {{ workflow.totalResumes }}</span>
+            </dd>
+          </div>
+          @if (workflow.failedResumes > 0) {
+            <div class="campaign-details__warning">
+              <dt>Needs attention</dt>
+              <dd>
+                {{ workflow.failedResumes }} resume{{ workflow.failedResumes === 1 ? '' : 's' }}
+                failed to import
+              </dd>
             </div>
           }
-        </div>
-      </section>
-    </tao-card>
+        </dl>
 
-    <tao-card class="campaign-summary-panel">
-      <header class="summary-panel-heading">
-        <span class="overview-kicker">AT A GLANCE</span>
-        <h2>Campaign summary</h2>
-      </header>
-      <dl class="campaign-summary">
-        <div class="summary-item">
-          <dt><mat-icon>event</mat-icon>Current stage</dt>
-          <dd>{{ campaignWorkflow()?.currentStage }}</dd>
-        </div>
-        <div class="summary-item">
-          <dt><mat-icon>work_outline</mat-icon>Campaign name</dt>
-          <dd>{{ campaignWorkflow()?.campaignName }}</dd>
-        </div>
-        <div class="summary-item">
-          <dt><mat-icon>people_outline</mat-icon>Completion</dt>
-          <dd>{{ campaignWorkflow()?.completionPercentage }}</dd>
-        </div>
-      </dl>
-    </tao-card>
-  </div>
+        @if (workflow.totalResumes > 0) {
+          <div class="resume-progress" aria-label="Resume import results">
+            <div class="resume-progress__track">
+              <span
+                [style.width.%]="(workflow.successfulResumes / workflow.totalResumes) * 100"
+              ></span>
+            </div>
+            <span>{{ workflow.successfulResumes }} successful</span>
+          </div>
+        }
+      </aside>
+    </div>
+  } @else {
+    <div class="campaign-overview__loading" role="status">Loading campaign overview…</div>
+  }
 </main>

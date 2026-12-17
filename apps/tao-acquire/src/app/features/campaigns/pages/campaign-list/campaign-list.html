@@ -1,42 +1,98 @@
 <section class="campaign-workspace">
-  <header class="campaign-workspace__hero">
-    <div class="campaign-workspace__copy">
-      <span class="workspace-kicker">RECRUITER WORKSPACE</span>
-      <h1>Hiring campaigns</h1>
-      <p>Track progress and manage the roles your team is hiring for.</p>
-    </div>
+  <header class="campaign-hero">
+    <span class="campaign-hero__glow" aria-hidden="true"></span>
 
-    <div class="campaign-workspace__actions">
-      <label class="search-control">
-        <mat-icon aria-hidden="true">search</mat-icon>
-        <span class="visually-hidden">Search campaigns</span>
-        <input
-          type="search"
-          placeholder="Search campaigns..."
-          [value]="searchTerm()"
-          (input)="onSearchInput($event)"
+    <div class="campaign-hero__top">
+      <div class="campaign-hero__copy">
+        <span class="campaign-hero__icon" aria-hidden="true">
+          <mat-icon>work_outline</mat-icon>
+        </span>
+        <div class="campaign-hero__text">
+          <span class="campaign-hero__eyebrow">
+            <span class="campaign-hero__dot" aria-hidden="true"></span>
+            ACQUIRE / RECRUITER WORKSPACE
+          </span>
+          <h1>Hiring campaigns</h1>
+          <p>Keep every role, owner and hiring plan moving in one place.</p>
+        </div>
+      </div>
+
+      <div class="campaign-actions">
+        <label class="campaign-search">
+          <mat-icon aria-hidden="true">search</mat-icon>
+          <span class="sr-only">Search campaigns by name</span>
+          <input
+            type="search"
+            placeholder="Search campaigns"
+            [value]="searchTerm()"
+            (input)="onSearchInput($event)"
+          />
+          @if (searchTerm()) {
+            <button
+              type="button"
+              aria-label="Clear search"
+              title="Clear search"
+              (click)="clearSearch()"
+            >
+              <mat-icon aria-hidden="true">close</mat-icon>
+            </button>
+          }
+        </label>
+
+        <tao-button
+          label="Create Campaign"
+          icon="add"
+          appearance="filled"
+          color="primary"
+          size="small"
+          (click)="createCampaign()"
         />
-      </label>
-
-      <tao-button
-        label="Create Campaign"
-        icon="add"
-        appearance="filled"
-        color="primary"
-        size="small"
-        (click)="createCampaign()"
-      />
+      </div>
     </div>
+
+    <dl class="campaign-hero__stats" aria-label="Campaign summary">
+      <div class="campaign-stat">
+        <span class="campaign-stat__icon" aria-hidden="true">
+          <mat-icon>work_outline</mat-icon>
+        </span>
+        <div>
+          <dt>Total campaigns</dt>
+          <dd>{{ campaignSummary().count }}</dd>
+        </div>
+      </div>
+      <div class="campaign-stat">
+        <span class="campaign-stat__icon campaign-stat__icon--success" aria-hidden="true">
+          <mat-icon>task_alt</mat-icon>
+        </span>
+        <div>
+          <dt>Ready to hire</dt>
+          <dd>{{ campaignSummary().ready }}</dd>
+        </div>
+      </div>
+      <div class="campaign-stat">
+        <span class="campaign-stat__icon campaign-stat__icon--violet" aria-hidden="true">
+          <mat-icon>groups</mat-icon>
+        </span>
+        <div>
+          <dt>Open roles</dt>
+          <dd>{{ campaignSummary().openings }}</dd>
+        </div>
+      </div>
+    </dl>
   </header>
 
-  <section class="campaign-list-card" aria-label="Campaign list">
-    <div class="campaign-list-card__heading">
+  <section class="campaign-table-card" aria-labelledby="campaign-directory-title">
+    <div class="campaign-table-card__heading">
       <div>
-        <span class="workspace-kicker">ALL ROLES</span>
-        <h2>Campaign directory</h2>
+        <span>ALL CAMPAIGNS</span>
+        <h2 id="campaign-directory-title">Campaign directory</h2>
       </div>
-      <span class="campaign-list-card__count">{{ filteredCampaigns().length }} shown</span>
+      <p aria-live="polite">
+        <strong>{{ filteredCampaigns().length }}</strong>
+        of {{ campaignSummary().count }} campaigns
+      </p>
     </div>
+
     @if (filteredCampaigns().length > 0) {
       <tao-data-table
         [columns]="columns"
@@ -44,14 +100,14 @@
         [config]="tableConfig"
         (rowClick)="onRowClick($event)"
       />
-    }
-
-    @if (filteredCampaigns().length === 0) {
-      <tao-empty-state
-        icon="search_off"
-        title="No campaigns found"
-        message="Try changing your search or create a new campaign."
-      />
+    } @else {
+      <div class="campaign-empty">
+        <tao-empty-state
+          icon="search_off"
+          title="No campaigns found"
+          message="Try another search or create a campaign to get started."
+        />
+      </div>
     }
   </section>
 </section>

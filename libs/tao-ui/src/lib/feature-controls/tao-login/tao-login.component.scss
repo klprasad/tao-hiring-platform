@@ -167,3 +167,200 @@
 :host {
   color: #263449;
 }
+
+/* ==========================================================================
+   TAO login v2 — focused, premium authentication surface
+   ========================================================================== */
+:host {
+  display: block;
+  min-height: 100vh;
+  color: var(--tao-text);
+  font-family: var(--tao-font-family);
+  background:
+    radial-gradient(900px 520px at 50% -12%, rgb(99 102 241 / 16%), transparent 62%),
+    radial-gradient(620px 420px at 82% 108%, rgb(139 92 246 / 10%), transparent 65%),
+    var(--tao-canvas);
+}
+
+:host .login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 40px 24px;
+}
+
+:host .login-card {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 412px;
+  padding: 36px;
+  overflow: hidden;
+  border: 1px solid var(--tao-border);
+  border-radius: var(--tao-radius-2xl, 20px);
+  background: var(--tao-surface);
+  box-shadow: var(--tao-shadow-lg);
+}
+
+:host .login-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--tao-ai-gradient);
+  content: "";
+}
+
+:host .brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+:host .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--tao-primary-gradient);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0;
+  box-shadow: var(--tao-shadow-primary);
+}
+
+:host .login-header {
+  display: grid;
+  gap: 8px;
+}
+
+:host .eyebrow {
+  justify-self: start;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--tao-primary-border);
+  border-radius: 999px;
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+:host .title {
+  margin: 0;
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+:host .description {
+  margin: 0;
+  color: var(--tao-text-muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+:host .form-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--tao-error-border);
+  border-left: 3px solid var(--tao-error);
+  border-radius: var(--tao-radius-sm, 8px);
+  background: var(--tao-error-soft);
+  color: var(--tao-error-text);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+:host .field {
+  display: grid;
+  gap: 6px;
+}
+
+:host .field-label {
+  color: var(--tao-text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+:host .field-input {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--tao-border);
+  border-radius: var(--tao-radius-md, 10px);
+  background: var(--tao-surface);
+  color: var(--tao-text);
+  font-family: inherit;
+  font-size: 13.5px;
+  transition:
+    border-color var(--tao-transition-fast),
+    box-shadow var(--tao-transition-fast);
+}
+
+:host .field-input::placeholder {
+  color: var(--tao-text-subtle);
+}
+
+:host .field-input:hover {
+  border-color: var(--tao-border-strong);
+}
+
+:host .field-input:focus-visible {
+  border-color: var(--tao-primary);
+  outline: none;
+  box-shadow: var(--tao-shadow-focus);
+}
+
+:host .field-input[aria-invalid="true"] {
+  border-color: var(--tao-error);
+}
+
+:host .field-errors {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  color: var(--tao-error-text);
+  font-size: 12px;
+  line-height: 1.5;
+  list-style: none;
+}
+
+:host ::ng-deep .full-width,
+:host .full-width {
+  display: block;
+  width: 100%;
+}
+
+:host ::ng-deep .full-width button {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  :host .login {
+    padding: 24px 16px;
+  }
+
+  :host .login-card {
+    padding: 28px 22px;
+  }
+
+  :host .title {
+    font-size: 23px;
+  }
+}

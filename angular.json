@@ -58,7 +58,8 @@
             ],
             "styles": [
               "node_modules/@angular/material/prebuilt-themes/azure-blue.css",
-              "styles/themes.css",
+              "styles/tailwind.css",
+              "styles/design-tokens.css",
               "apps/tao-acquire/src/styles.scss"
             ]
           },
@@ -68,12 +69,12 @@
                 {
                   "type": "initial",
                   "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumError": "1.1MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "8kB",
+                  "maximumError": "24kB"
                 }
               ],
               "outputHashing": "all"
@@ -158,7 +159,8 @@
             ],
             "styles": [
               "node_modules/@angular/material/prebuilt-themes/azure-blue.css",
-              "styles/themes.css",
+              "styles/tailwind.css",
+              "styles/design-tokens.css",
               "apps/tao-assess/src/styles.scss"
             ]
           },
@@ -173,7 +175,7 @@
                 {
                   "type": "anyComponentStyle",
                   "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumError": "10kB"
                 }
               ],
               "outputHashing": "all"

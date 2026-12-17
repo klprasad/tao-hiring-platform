@@ -6,8 +6,8 @@
   <aside class="sidebar">
     <!-- Brand -->
     <div class="brand">
-      <span class="brand-mark">T</span>
-      <span>TAO</span>
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span class="brand-name">TAO</span>
     </div>
 
     <!-- Product -->
@@ -103,12 +103,11 @@
   <main class="main">
     <!-- Top Bar -->
     <header class="topbar">
-      <span class="context">
+      <span class="context" aria-current="page">
         {{ context() }}
       </span>
 
       <div class="top-actions">
-        <tao-theme-switcher />
         <tao-button appearance="icon" label="Help" tooltip="Help" icon="help" />
 
         <tao-button

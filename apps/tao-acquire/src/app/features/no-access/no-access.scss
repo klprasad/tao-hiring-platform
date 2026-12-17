@@ -116,39 +116,236 @@
 }
 
 /* TAO Acquire — enterprise workspace refinement */
-:host { display: block; color: #263449; }
-.page { color: #263449; }
-.page h1, .campaign-header h1 { color: #17243a; letter-spacing: -0.025em; }
-.page h2, .page h3 { color: #263449; letter-spacing: -0.015em; }
-.page p, .page small { color: #64748b; }
-.page tao-card, .campaign-list-card, .candidate-card { display: block; }
-.page .campaign-list-card, .campaign-list-card { background: #fff; border: 1px solid #e5eaf2; border-radius: 14px; box-shadow: 0 2px 8px rgb(15 23 42 / 3%); overflow: hidden; }
-.page input:not([type="checkbox"]):not([type="radio"]), .page textarea, .page select, .search-control input { border-color: #dbe3ee; border-radius: 9px; color: #263449; background: #fff; }
-.page input:focus, .page textarea:focus, .page select:focus, .search-control:focus-within { border-color: var(--mat-sys-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mat-sys-primary) 11%, transparent); outline: none; }
-.page .search-control { background: #fff; border: 1px solid #dbe3ee; border-radius: 9px; }
-.page .status, .page .campaign b, .page .report b { border-radius: 999px; font-weight: 650; }
-.page .candidate, .page .report, .page .attention, .page .campaign { border-color: #edf1f6; }
-.page .avatar { background: var(--mat-sys-primary-container); color: #3858d8; font-weight: 700; }
-.page .upload-area, .page .upload-area__content { border-color: #cbd6f6; background: #f8faff; border-radius: 14px; }
-.page .upload-area__content:hover { background: #f1f5ff; }
-.page .form-actions { border-top: 1px solid #edf1f6; padding-top: 18px; }
-.page .error, .page [role="alert"] { border-radius: 10px; }
-.page .empty-state { color: #8491a5; padding: 36px 20px; text-align: center; }
-.page .metrics { gap: 16px; }
-.page .grid { gap: 18px; }
-.page .metrics strong { color: #17243a; font-variant-numeric: tabular-nums; }
-.page .positive { color: #16845a; }
-.page .screening-update { padding: 10px 14px; background: #f3f6ff; border: 1px solid #e0e7ff; border-radius: 9px; }
-
+:host {
+  display: block;
+  color: #263449;
+}
+.page {
+  color: #263449;
+}
+.page h1,
+.campaign-header h1 {
+  color: #17243a;
+  letter-spacing: -0.025em;
+}
+.page h2,
+.page h3 {
+  color: #263449;
+  letter-spacing: -0.015em;
+}
+.page p,
+.page small {
+  color: #64748b;
+}
+.page tao-card,
+.campaign-list-card,
+.candidate-card {
+  display: block;
+}
+.page .campaign-list-card,
+.campaign-list-card {
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
+  overflow: hidden;
+}
+.page input:not([type="checkbox"]):not([type="radio"]),
+.page textarea,
+.page select,
+.search-control input {
+  border-color: #dbe3ee;
+  border-radius: 9px;
+  color: #263449;
+  background: #fff;
+}
+.page input:focus,
+.page textarea:focus,
+.page select:focus,
+.search-control:focus-within {
+  border-color: var(--mat-sys-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mat-sys-primary) 11%, transparent);
+  outline: none;
+}
+.page .search-control {
+  background: #fff;
+  border: 1px solid #dbe3ee;
+  border-radius: 9px;
+}
+.page .status,
+.page .campaign b,
+.page .report b {
+  border-radius: 999px;
+  font-weight: 650;
+}
+.page .candidate,
+.page .report,
+.page .attention,
+.page .campaign {
+  border-color: #edf1f6;
+}
+.page .avatar {
+  background: var(--mat-sys-primary-container);
+  color: #3858d8;
+  font-weight: 700;
+}
+.page .upload-area,
+.page .upload-area__content {
+  border-color: #cbd6f6;
+  background: #f8faff;
+  border-radius: 14px;
+}
+.page .upload-area__content:hover {
+  background: #f1f5ff;
+}
+.page .form-actions {
+  border-top: 1px solid #edf1f6;
+  padding-top: 18px;
+}
+.page .error,
+.page [role="alert"] {
+  border-radius: 10px;
+}
+.page .empty-state {
+  color: #8491a5;
+  padding: 36px 20px;
+  text-align: center;
+}
+.page .metrics {
+  gap: 16px;
+}
+.page .grid {
+  gap: 18px;
+}
+.page .metrics strong {
+  color: #17243a;
+  font-variant-numeric: tabular-nums;
+}
+.page .positive {
+  color: #16845a;
+}
+.page .screening-update {
+  padding: 10px 14px;
+  background: #f3f6ff;
+  border: 1px solid #e0e7ff;
+  border-radius: 9px;
+}
 
 /* Dashboard and recruiter workbench details */
-.metrics tao-card { min-height: 112px; }
-.metrics tao-card strong { color: #17243a; font-size: 29px; letter-spacing: -0.03em; }
-.grid tao-card, .campaign-list-card { min-width: 0; }
-.campaign-header { background: #fff; border-color: #e5eaf2; border-radius: 14px; box-shadow: 0 2px 8px rgb(15 23 42 / 3%); }
-.campaign-header h1 { color: #17243a; letter-spacing: -0.025em; }
-.campaign-mark { background: var(--mat-sys-primary-container); color: var(--mat-sys-primary); border-radius: 12px; }
-.campaign-list-card { margin-top: 18px; }
-.candidate-card { border-radius: 14px; }
-.candidate-info strong { color: #263449; font-weight: 650; }
-.candidate-date { color: #8491a5; font-size: 12px; }
+.metrics tao-card {
+  min-height: 112px;
+}
+.metrics tao-card strong {
+  color: #17243a;
+  font-size: 29px;
+  letter-spacing: -0.03em;
+}
+.grid tao-card,
+.campaign-list-card {
+  min-width: 0;
+}
+.campaign-header {
+  background: #fff;
+  border-color: #e5eaf2;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
+}
+.campaign-header h1 {
+  color: #17243a;
+  letter-spacing: -0.025em;
+}
+.campaign-mark {
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-primary);
+  border-radius: 12px;
+}
+.campaign-list-card {
+  margin-top: 18px;
+}
+.candidate-card {
+  border-radius: 14px;
+}
+.candidate-info strong {
+  color: #263449;
+  font-weight: 650;
+}
+.candidate-date {
+  color: #8491a5;
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Access denied — v2
+   ========================================================================== */
+:host {
+  display: block;
+  min-height: 100vh;
+  color: var(--tao-text);
+  font-family: var(--tao-font-family);
+  background:
+    radial-gradient(900px 520px at 50% -12%, rgb(99 102 241 / 14%), transparent 62%),
+    var(--tao-canvas);
+}
+
+.no-access-page {
+  min-height: 100vh;
+  padding: 32px 20px;
+  background: transparent;
+
+  &__content {
+    max-width: 500px;
+    padding: 44px 36px;
+    border: 1px solid var(--tao-border);
+    border-radius: var(--tao-radius-2xl, 20px);
+    background: var(--tao-surface);
+    box-shadow: var(--tao-shadow-lg);
+  }
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 22px;
+    border: 1px solid var(--tao-ai-border);
+    border-radius: var(--tao-radius-lg, 12px);
+    background: var(--tao-ai-soft);
+    color: var(--tao-primary);
+
+    mat-icon {
+      color: var(--tao-primary);
+    }
+  }
+
+  &__eyebrow {
+    margin-bottom: 10px;
+    color: var(--tao-primary-text);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  &__title {
+    margin-bottom: 12px;
+    color: var(--tao-text);
+    font-family: var(--tao-font-display);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  &__description {
+    color: var(--tao-text-muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  &__actions {
+    margin-top: 26px;
+  }
+
+  &__help {
+    margin-top: 20px;
+    color: var(--tao-text-subtle);
+    font-size: 12px;
+  }
+}

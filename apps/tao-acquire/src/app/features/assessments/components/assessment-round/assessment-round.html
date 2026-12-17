@@ -1,4 +1,4 @@
-<article class="round-card">
+<article class="round-card" [class.round-card--alternate]="round().order % 2 === 0">
   @if (!editing()) {
     <!-- ==========================================================
          READ ONLY
@@ -88,7 +88,12 @@
             </div>
 
             <div class="competency__requirements">
-              <span class="priority">
+              <span
+                class="priority"
+                [class.priority--low]="competency.priority === 'Low'"
+                [class.priority--medium]="competency.priority === 'Medium'"
+                [class.priority--high]="competency.priority === 'High'"
+              >
                 {{ competency.priority }}
               </span>
 

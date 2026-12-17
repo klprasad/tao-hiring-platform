@@ -1,152 +1,158 @@
 @if (assessment(); as assessment) {
-  <div class="assessment">
-    <!-- ============================================================
-         HEADER
-         ============================================================ -->
-    <section class="assessment-header">
-      <div class="assessment-header__content">
-        <div class="assessment-header__eyebrow">ASSESSMENT</div>
-
-        <div class="assessment-title-row">
-          <div>
-            <h1>
-              {{ assessment.assessmentName }}
-            </h1>
-
-            <p>
-              Technical assessment designed to evaluate candidate capabilities across multiple
-              rounds.
-            </p>
+  <section class="assessment-workspace">
+    <header class="workspace-hero">
+      <span class="workspace-hero__glow" aria-hidden="true"></span>
+      <div class="workspace-hero__top">
+        <div class="workspace-hero__copy">
+          <span class="workspace-hero__icon" aria-hidden="true"
+            ><mat-icon>fact_check</mat-icon></span
+          >
+          <div class="workspace-hero__text">
+            <span class="workspace-hero__eyebrow">
+              <span class="workspace-hero__dot" aria-hidden="true"></span>
+              CAMPAIGN WORKFLOW / ASSESSMENT STRATEGY
+            </span>
+            <h1>{{ assessment.assessmentName }}</h1>
+            <p>Configure the evaluation rounds and competency thresholds for this role.</p>
           </div>
+        </div>
 
-          <span class="status-badge" [class.status-badge--active]="isApproved()">
-            <span class="status-dot"></span>
-
+        <div class="workspace-hero__actions">
+          <span class="assessment-status" [class.assessment-status--approved]="isApproved()">
+            <span class="assessment-status__dot" aria-hidden="true"></span>
             {{ statusLabel() }}
           </span>
         </div>
       </div>
-    </section>
+    </header>
 
-    <!-- ============================================================
-         SUMMARY
-         ============================================================ -->
-    <section class="summary-grid">
-      <!-- Rounds -->
-      <div class="summary-card">
-        <div class="summary-card__icon">
-          <mat-icon>layers</mat-icon>
-        </div>
-
+    <section class="assessment-summary" aria-label="Assessment summary">
+      <div class="assessment-metric assessment-metric--rounds">
+        <span class="assessment-metric__icon" aria-hidden="true"
+          ><mat-icon>account_tree</mat-icon></span
+        >
         <div>
-          <span>Rounds</span>
-
-          <strong>
-            {{ totalRounds() }}
-          </strong>
+          <small>Rounds</small>
+          <strong>{{ totalRounds() }}</strong>
         </div>
       </div>
 
-      <!-- Duration -->
-      <div class="summary-card">
-        <div class="summary-card__icon">
-          <mat-icon>schedule</mat-icon>
-        </div>
-
+      <div class="assessment-metric assessment-metric--duration">
+        <span class="assessment-metric__icon" aria-hidden="true"><mat-icon>timer</mat-icon></span>
         <div>
-          <span>Total Duration</span>
-
-          <strong>
-            {{ totalDurationLabel() }}
-          </strong>
+          <small>Total duration</small>
+          <strong>{{ totalDurationLabel() }}</strong>
         </div>
       </div>
 
-      <!-- Questions -->
-      <div class="summary-card">
-        <div class="summary-card__icon">
-          <mat-icon>quiz</mat-icon>
-        </div>
-
+      <div class="assessment-metric assessment-metric--questions">
+        <span class="assessment-metric__icon" aria-hidden="true"
+          ><mat-icon>fact_check</mat-icon></span
+        >
         <div>
-          <span>Questions</span>
-
-          <strong>
-            {{ totalQuestions() }}
-          </strong>
+          <small>Questions</small>
+          <strong>{{ totalQuestions() }}</strong>
         </div>
       </div>
 
-      <!-- Difficulty -->
-      <div class="summary-card">
-        <div class="summary-card__icon">
-          <mat-icon>tune</mat-icon>
-        </div>
-
+      <div class="assessment-metric assessment-metric--difficulty">
+        <span class="assessment-metric__icon" aria-hidden="true"><mat-icon>speed</mat-icon></span>
         <div>
-          <span>Difficulty</span>
-
-          <strong>
-            {{ difficultyLabel() }}
-          </strong>
+          <small>Difficulty</small>
+          <strong>{{ difficultyLabel() || 'Mixed' }}</strong>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         ASSESSMENT ROUNDS
-         ============================================================ -->
-    <section class="rounds-section">
-      <div class="section-header">
-        <div>
-          <h2>Assessment Rounds</h2>
-
-          <p>Evaluation structure and competency requirements</p>
+    <div class="assessment-layout">
+      <main class="assessment-rounds">
+        <div class="assessment-section-heading">
+          <div>
+            <span class="assessment-section-heading__kicker"
+              ><mat-icon aria-hidden="true">route</mat-icon> EVALUATION PLAN</span
+            >
+            <h2>Assessment rounds</h2>
+            <p>Review each stage, then adjust competencies or passing scores where needed.</p>
+          </div>
+          <span class="assessment-round-count">
+            {{ totalRounds() }} {{ totalRounds() === 1 ? 'round' : 'rounds' }}
+          </span>
         </div>
 
-        <span class="round-count">
-          {{ totalRounds() }}
-          {{ totalRounds() === 1 ? 'round' : 'rounds' }}
-        </span>
-      </div>
+        <div class="assessment-round-list">
+          @for (round of rounds(); track round.order) {
+            <tao-assessment-round
+              [round]="round"
+              [canEdit]="!isApproved()"
+              [editing]="!isApproved() && editingRoundOrders().includes(round.order)"
+              (edit)="startEditingRound($event)"
+              (save)="saveRound($event)"
+              (cancel)="cancelEditingRound($event)"
+              (remove)="removeRound($event)"
+            />
+          }
+        </div>
+      </main>
 
-      <!-- Rounds -->
-      <div class="round-list">
-        @for (round of rounds(); track round.order) {
-          <tao-assessment-round
-            [round]="round"
-            [canEdit]="!isApproved()"
-            [editing]="!isApproved() && editingRoundOrders().includes(round.order)"
-            (edit)="startEditingRound($event)"
-            (save)="saveRound($event)"
-            (cancel)="cancelEditingRound($event)"
-            (remove)="removeRound($event)"
+      <aside
+        class="assessment-actions"
+        [class.assessment-actions--approved]="isApproved()"
+        aria-label="Assessment actions"
+      >
+        <div class="assessment-actions__icon" aria-hidden="true">
+          <mat-icon>{{ isApproved() ? 'task_alt' : 'rule' }}</mat-icon>
+        </div>
+
+        <span class="assessment-actions__kicker">READY FOR REVIEW</span>
+        <h2>{{ isApproved() ? 'Strategy approved' : 'Finalize this strategy' }}</h2>
+        <p>
+          @if (isApproved()) {
+            This assessment plan is approved and ready for candidate invitations.
+          } @else {
+            Save your round edits before approving the complete assessment plan.
+          }
+        </p>
+
+        <dl class="assessment-actions__details">
+          <div>
+            <dt>Rounds</dt>
+            <dd>{{ totalRounds() }}</dd>
+          </div>
+          <div>
+            <dt>Questions</dt>
+            <dd>{{ totalQuestions() }}</dd>
+          </div>
+        </dl>
+
+        @if (!isApproved()) {
+          <tao-button
+            type="button"
+            label="Save changes"
+            icon="save"
+            appearance="filled"
+            color="primary"
+            [fullWidth]="true"
+            [disabled]="!hasUnsavedChanges() || editingRoundOrders().length > 0 || isSaving()"
+            (click)="saveAssessment()"
           />
+          <tao-button
+            type="button"
+            label="Approve strategy"
+            appearance="outlined"
+            color="primary"
+            [fullWidth]="true"
+            [disabled]="hasUnsavedChanges() || editingRoundOrders().length > 0 || isSaving()"
+            (click)="approveStrategy()"
+          />
+        } @else {
+          <span class="assessment-actions__approved">
+            <mat-icon aria-hidden="true">check_circle</mat-icon>
+            Approved
+          </span>
         }
-      </div>
-    </section>
-    <div class="form-actions">
-      <tao-button type="button" label="Back" appearance="outlined" (click)="cancel()" />
 
-      @if (!isApproved()) {
-        <tao-button
-          type="button"
-          label="Save Assessment"
-          icon="save"
-          appearance="filled"
-          color="primary"
-          [disabled]="!hasUnsavedChanges() || editingRoundOrders().length > 0 || isSaving()"
-          (click)="saveAssessment()"
-        />
-        <tao-button
-          type="button"
-          label="Approve"
-          appearance="filled"
-          color="primary"
-          [disabled]="hasUnsavedChanges() || editingRoundOrders().length > 0 || isSaving()"
-          (click)="approveStrategy()"
-        />
-      }
+        <tao-button type="button" label="Back to campaign" appearance="text" (click)="cancel()" />
+      </aside>
     </div>
-  </div>
+  </section>
 }

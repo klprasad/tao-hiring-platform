@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 
 import { TaoButtonComponent, TaoCardComponent, ToasterService } from '@tao/ui';
 import { ResumeImportService } from '../data-access/resume-import.service';
@@ -10,7 +11,7 @@ import {
 
 @Component({
   selector: 'tao-resume-process',
-  imports: [TaoCardComponent, TaoButtonComponent],
+  imports: [TaoCardComponent, TaoButtonComponent, MatIconModule],
   templateUrl: './resume-process.html',
   styleUrl: './resume-process.scss',
 })

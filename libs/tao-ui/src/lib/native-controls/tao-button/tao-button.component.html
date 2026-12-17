@@ -6,18 +6,19 @@
       [disabled]="isDisabled()"
       [type]="type()"
       [matTooltip]="tooltip()"
-      [class]="'tao-button tao-button--outlined tao-button--' + size()"
-      [class.tao-button--basic]="color() === 'basic'"
-      [class.tao-button--primary]="color() === 'primary'"
-      [class.tao-button--accent]="color() === 'accent'"
-      [class.tao-button--warn]="color() === 'warn'"
-      [class.tao-button--full-width]="fullWidth()"
+      [class]="buttonClasses()"
     >
       @if (loading()) {
-        <mat-spinner class="tao-button__spinner" [diameter]="size() === 'small' ? 14 : 18" />
+        <mat-spinner
+          class="tao-button__spinner !shrink-0"
+          [diameter]="size() === 'small' ? 14 : 18"
+        />
       } @else {
         @if (icon()) {
-          <mat-icon class="tao-button__icon" aria-hidden="true">
+          <mat-icon
+            class="tao-button__icon !h-4 !w-4 !shrink-0 !text-base !leading-4"
+            aria-hidden="true"
+          >
             {{ icon() }}
           </mat-icon>
         }
@@ -40,18 +41,19 @@
       [disabled]="isDisabled()"
       [type]="type()"
       [matTooltip]="tooltip()"
-      [class]="'tao-button tao-button--text tao-button--' + size()"
-      [class.tao-button--basic]="color() === 'basic'"
-      [class.tao-button--primary]="color() === 'primary'"
-      [class.tao-button--accent]="color() === 'accent'"
-      [class.tao-button--warn]="color() === 'warn'"
-      [class.tao-button--full-width]="fullWidth()"
+      [class]="buttonClasses()"
     >
       @if (loading()) {
-        <mat-spinner class="tao-button__spinner" [diameter]="size() === 'small' ? 14 : 18" />
+        <mat-spinner
+          class="tao-button__spinner !shrink-0"
+          [diameter]="size() === 'small' ? 14 : 18"
+        />
       } @else {
         @if (icon()) {
-          <mat-icon class="tao-button__icon" aria-hidden="true">
+          <mat-icon
+            class="tao-button__icon !h-4 !w-4 !shrink-0 !text-base !leading-4"
+            aria-hidden="true"
+          >
             {{ icon() }}
           </mat-icon>
         }
@@ -74,17 +76,16 @@
       [type]="type()"
       [matTooltip]="tooltip() || label()"
       [attr.aria-label]="label()"
-      [class]="'tao-button tao-button--icon tao-button--' + size()"
-      [class.tao-button--basic]="color() === 'basic'"
-      [class.tao-button--primary]="color() === 'primary'"
-      [class.tao-button--accent]="color() === 'accent'"
-      [class.tao-button--warn]="color() === 'warn'"
+      [class]="buttonClasses()"
     >
       @if (loading()) {
-        <mat-spinner class="tao-button__spinner" [diameter]="14" />
+        <mat-spinner class="tao-button__spinner !shrink-0" [diameter]="14" />
       } @else {
         @if (icon()) {
-          <mat-icon class="tao-button__icon" aria-hidden="true">
+          <mat-icon
+            class="tao-button__icon !h-4 !w-4 !shrink-0 !text-base !leading-4"
+            aria-hidden="true"
+          >
             {{ icon() }}
           </mat-icon>
         }
@@ -101,18 +102,19 @@
       [disabled]="isDisabled()"
       [type]="type()"
       [matTooltip]="tooltip()"
-      [class]="'tao-button tao-button--filled tao-button--' + size()"
-      [class.tao-button--basic]="color() === 'basic'"
-      [class.tao-button--primary]="color() === 'primary'"
-      [class.tao-button--accent]="color() === 'accent'"
-      [class.tao-button--warn]="color() === 'warn'"
-      [class.tao-button--full-width]="fullWidth()"
+      [class]="buttonClasses()"
     >
       @if (loading()) {
-        <mat-spinner class="tao-button__spinner" [diameter]="size() === 'small' ? 14 : 18" />
+        <mat-spinner
+          class="tao-button__spinner !shrink-0"
+          [diameter]="size() === 'small' ? 14 : 18"
+        />
       } @else {
         @if (icon()) {
-          <mat-icon class="tao-button__icon" aria-hidden="true">
+          <mat-icon
+            class="tao-button__icon !h-4 !w-4 !shrink-0 !text-base !leading-4"
+            aria-hidden="true"
+          >
             {{ icon() }}
           </mat-icon>
         }

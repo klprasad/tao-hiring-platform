@@ -1,19 +1,84 @@
-<section class="job-profile-form-workspace">
-  <header class="job-profile-form-workspace__hero">
-    <div>
-      <span class="workspace-kicker">CAMPAIGN WORKFLOW / ROLE DEFINITION</span>
-      <h1>Create job profile</h1>
-      <p>Define the role requirements for your hiring team.</p>
+<section class="job-profile-create-workspace">
+  <header class="workspace-hero">
+    <span class="workspace-hero__glow" aria-hidden="true"></span>
+    <div class="workspace-hero__top">
+      <div class="workspace-hero__copy">
+        <span class="workspace-hero__icon" aria-hidden="true"
+          ><mat-icon>person_search</mat-icon></span
+        >
+        <div class="workspace-hero__text">
+          <span class="workspace-hero__eyebrow">
+            <span class="workspace-hero__dot" aria-hidden="true"></span>
+            CAMPAIGN WORKFLOW / 02 OF 03
+          </span>
+          <h1>Create job profile</h1>
+          <p>Turn the role into a clear description that your hiring team can use.</p>
+        </div>
+      </div>
+      <div class="workspace-hero__actions">
+        <tao-button
+          appearance="outlined"
+          icon="arrow_back"
+          label="Back to job profiles"
+          (click)="cancel()"
+        />
+      </div>
     </div>
-    <tao-button
-      appearance="icon"
-      icon="arrow_back"
-      label="Back to job profiles"
-      tooltip="Back to job profiles"
-      (click)="cancel()"
-    />
   </header>
-  <main class="job-profile-form-workspace__content">
-    <tao-job-profile-form (submitted)="createProfile($event)" (cancelled)="cancel()" />
-  </main>
+
+  <div class="job-profile-create-layout">
+    <aside class="job-profile-create-aside" aria-label="Campaign setup progress">
+      <div class="job-profile-create-aside__brand">
+        <span class="job-profile-create-aside__icon" aria-hidden="true">
+          <mat-icon>person_search</mat-icon>
+        </span>
+        <span>ROLE DEFINITION</span>
+      </div>
+
+      <h2>Describe the person you need to hire.</h2>
+      <p>
+        Add the role context once. TAO uses it to build a consistent profile for screening and
+        assessments.
+      </p>
+
+      <ol class="job-profile-create-steps">
+        <li class="job-profile-create-step">
+          <span class="job-profile-create-step__number"><mat-icon>check</mat-icon></span>
+          <span class="job-profile-create-step__copy">
+            <strong>Campaign details</strong>
+            <small>Owners and openings</small>
+          </span>
+          <span class="job-profile-create-step__state">Done</span>
+        </li>
+        <li class="job-profile-create-step job-profile-create-step--current" aria-current="step">
+          <span class="job-profile-create-step__number">02</span>
+          <span class="job-profile-create-step__copy">
+            <strong>Define the role</strong>
+            <small>Build the job profile</small>
+          </span>
+          <span class="job-profile-create-step__state">Current</span>
+        </li>
+        <li class="job-profile-create-step">
+          <span class="job-profile-create-step__number">03</span>
+          <span class="job-profile-create-step__copy">
+            <strong>Plan the pipeline</strong>
+            <small>Screen and assess candidates</small>
+          </span>
+        </li>
+      </ol>
+
+      <div class="job-profile-create-aside__note">
+        <mat-icon aria-hidden="true">lightbulb</mat-icon>
+        <span>Include responsibilities, skills, and experience.</span>
+      </div>
+    </aside>
+
+    <main class="job-profile-create-form">
+      <tao-job-profile-form
+        [disabled]="isSubmitting()"
+        (submitted)="createProfile($event)"
+        (cancelled)="cancel()"
+      />
+    </main>
+  </div>
 </section>

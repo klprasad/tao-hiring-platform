@@ -1,5 +1,10 @@
 <section class="login">
   <form class="login-card" novalidate (submit)="onSubmit($event)">
+    <div class="brand-lockup" aria-hidden="true">
+      <span class="brand-mark">T</span>
+      <span class="brand-word">TAO</span>
+    </div>
+
     <header class="login-header">
       <p class="eyebrow">TAO Hiring Platform</p>
       <h1 class="title">{{ heading() }}</h1>
@@ -11,7 +16,7 @@
     }
 
     <div class="field">
-      <label class="field-label" for="tao-login-username">email</label>
+      <label class="field-label" for="tao-login-username">Email or user name</label>
 
       <input
         id="tao-login-username"

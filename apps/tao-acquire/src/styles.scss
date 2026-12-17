@@ -290,7 +290,7 @@ select {
   white-space: nowrap;
 }
 .resume-upload-panel .upload-area__input:focus-visible + .upload-area__content {
-  outline: 3px solid #4263eb;
+  outline: 3px solid var(--mat-sys-primary);
   outline-offset: 3px;
 }
 .resume-import-success {
@@ -317,5 +317,622 @@ select {
   .campaign-overview-page .campaign-header {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   TAO ACQUIRE — Design System v2 global layer
+   ========================================================================== */
+
+html {
+  min-width: 320px;
+  background: var(--tao-canvas);
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--tao-canvas);
+  color: var(--tao-text);
+  font-family: var(--tao-font-family);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+}
+
+p {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Quiet, refined scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cfd5e2 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: #cfd5e2;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #b6bfd0;
+  background-clip: padding-box;
+}
+
+/* --------------------------------------------------------------------------
+   Shared workspace frames
+   -------------------------------------------------------------------------- */
+.hiring-workspace,
+.job-profile-form-workspace,
+.resume-workspace,
+.campaign-overview-page,
+.reports-workspace {
+  width: 100%;
+  max-width: var(--tao-page-max-width);
+  margin-inline: auto;
+  padding: clamp(20px, 2.6vw, 34px) clamp(16px, 3vw, 40px) 56px;
+  color: var(--tao-text);
+}
+
+.hiring-workspace__hero,
+.job-profile-form-workspace__hero,
+.resume-workspace__hero,
+.reports-hero,
+.campaign-overview__header {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--tao-border);
+}
+
+.hiring-workspace__hero h1,
+.job-profile-form-workspace__hero h1,
+.resume-workspace__hero h1,
+.reports-hero h1,
+.campaign-overview__header h1,
+.campaign-header h1 {
+  margin: 0;
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: clamp(24px, 2.3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.hiring-workspace__hero p,
+.job-profile-form-workspace__hero p,
+.resume-workspace__hero p,
+.reports-hero p,
+.campaign-overview__header p,
+.campaign-header p {
+  margin: 8px 0 0;
+  color: var(--tao-text-muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.workspace-kicker,
+.overview-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--tao-primary-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.workspace-kicker::before,
+.overview-kicker::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--tao-ai-gradient);
+  content: "";
+}
+
+.hiring-workspace__error,
+.job-profile-form-workspace__error {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--tao-error-border);
+  border-left: 3px solid var(--tao-error);
+  border-radius: var(--tao-radius-md, 10px);
+  background: var(--tao-error-soft);
+  color: var(--tao-error-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.campaign-overview-grid,
+.resume-import-layout {
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.summary-panel-heading h2,
+.resume-guidance-panel h2,
+.resume-upload-panel h2,
+.overview-kicker + h2 {
+  margin: 0;
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.campaign-stage {
+  padding: 5px 11px;
+  border: 1px solid var(--tao-primary-border);
+  border-radius: 999px;
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.campaign-stage-pill {
+  border: 1px solid var(--tao-primary-border);
+  border-radius: 999px;
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary-text);
+}
+
+.campaign-stage-pill__dot {
+  background: var(--tao-primary);
+}
+
+.resume-guidance-panel .upload-rules {
+  border: 1px solid var(--tao-border);
+  border-radius: var(--tao-radius-lg, 12px);
+  background: var(--tao-surface-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Shared card / panel primitives used across Acquire features
+   -------------------------------------------------------------------------- */
+.tao-surface-card,
+.campaign-list-card,
+.candidate-card,
+.report-performance,
+.campaign-table-card {
+  border: 1px solid var(--tao-border);
+  border-radius: var(--tao-radius-xl, 16px);
+  background: var(--tao-surface);
+  box-shadow: var(--tao-shadow-xs);
+}
+
+/* --------------------------------------------------------------------------
+   AI cues
+   -------------------------------------------------------------------------- */
+.tao-ai-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--tao-ai-border);
+  border-radius: var(--tao-radius-lg, 12px);
+  background: var(--tao-ai-soft);
+  color: var(--tao-text-secondary);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.tao-ai-note::before {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--tao-ai-gradient);
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  content: "✦";
+}
+
+/* --------------------------------------------------------------------------
+   Skeleton loading
+   -------------------------------------------------------------------------- */
+.tao-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--tao-radius-sm, 8px);
+  background: var(--tao-surface-sunken);
+}
+
+.tao-skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 70%) 50%, transparent 100%);
+  content: "";
+  transform: translateX(-100%);
+  animation: tao-shimmer 1.4s ease infinite;
+}
+
+@keyframes tao-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Material form field baseline for direct Material controls
+   -------------------------------------------------------------------------- */
+.mat-mdc-form-field {
+  font-family: var(--tao-font-family);
+  --mdc-outlined-text-field-outline-color: var(--tao-border);
+  --mdc-outlined-text-field-hover-outline-color: var(--tao-border-strong);
+  --mdc-outlined-text-field-focus-outline-color: var(--tao-primary);
+  --mdc-outlined-text-field-label-text-color: var(--tao-text-muted);
+  --mdc-outlined-text-field-focus-label-text-color: var(--tao-primary);
+  --mdc-outlined-text-field-input-text-color: var(--tao-text);
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  box-shadow: var(--tao-shadow-focus);
+}
+
+.mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  border-radius: var(--tao-radius-md, 10px);
+  background: var(--tao-surface);
+}
+
+/* --------------------------------------------------------------------------
+   Toast palette
+   -------------------------------------------------------------------------- */
+.mat-mdc-snack-bar-container.tao-toast--success {
+  --mat-snack-bar-container-color: #047857;
+  --mat-snack-bar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+}
+
+.mat-mdc-snack-bar-container.tao-toast--error {
+  --mat-snack-bar-container-color: #b42318;
+  --mat-snack-bar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+}
+
+.mat-mdc-snack-bar-container.tao-toast--info {
+  --mat-snack-bar-container-color: #4338ca;
+  --mat-snack-bar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Workspace hero — shared across campaign workflow pages
+   -------------------------------------------------------------------------- */
+.workspace-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0 0 22px;
+  padding: clamp(20px, 2.4vw, 28px);
+  overflow: hidden;
+  border: 1px solid var(--tao-border);
+  border-radius: var(--tao-radius-2xl, 20px);
+  background: linear-gradient(135deg, #ffffff 0%, #f7f7ff 52%, #eef2ff 100%);
+  box-shadow: var(--tao-shadow-sm);
+  color: var(--tao-text);
+}
+
+.workspace-hero::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--tao-ai-gradient);
+  content: "";
+}
+
+.workspace-hero__glow {
+  position: absolute;
+  top: -140px;
+  right: -100px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(124 58 237 / 16%) 0%,
+    rgb(79 70 229 / 8%) 42%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.workspace-hero__top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.workspace-hero__copy {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.workspace-hero__icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--tao-ai-gradient);
+  box-shadow: var(--tao-shadow-primary);
+  color: #fff;
+}
+
+.workspace-hero__icon mat-icon {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+}
+
+.workspace-hero__text {
+  min-width: 0;
+}
+
+.workspace-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--tao-primary-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.workspace-hero__dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 999px;
+  background: var(--tao-ai-gradient);
+}
+
+.workspace-hero h1 {
+  margin: 0;
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.workspace-hero p {
+  margin: 8px 0 0;
+  color: var(--tao-text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.workspace-hero__actions {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.workspace-hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 8px 13px;
+  border: 1px solid var(--tao-border);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 82%);
+  box-shadow: var(--tao-shadow-xs);
+  color: var(--tao-text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.workspace-hero__status mat-icon {
+  width: 15px;
+  height: 15px;
+  font-size: 15px;
+}
+
+.workspace-hero__status-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.workspace-hero__status--violet {
+  border-color: var(--tao-ai-border);
+  background: var(--tao-ai-soft);
+  color: var(--tao-primary-text);
+}
+
+.workspace-hero__status--success {
+  border-color: var(--tao-success-border);
+  background: var(--tao-success-soft);
+  color: var(--tao-success-text);
+}
+
+.workspace-hero__status--success .workspace-hero__status-dot {
+  background: var(--tao-success);
+}
+
+.workspace-hero__status--warning {
+  border-color: #fcd9a5;
+  background: #fff7e8;
+  color: #9a5b08;
+}
+
+.workspace-hero__status--warning .workspace-hero__status-dot {
+  background: #d97706;
+}
+
+.workspace-hero__stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+.workspace-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: var(--tao-radius-lg, 12px);
+  background: rgb(255 255 255 / 72%);
+  box-shadow: var(--tao-shadow-xs);
+  backdrop-filter: blur(6px);
+}
+
+.workspace-stat__icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: var(--tao-radius-md, 10px);
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary-text);
+}
+
+.workspace-stat__icon--success {
+  background: var(--tao-success-soft);
+  color: var(--tao-success-text);
+}
+
+.workspace-stat__icon--violet {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.workspace-stat__icon--amber {
+  background: var(--tao-warning-soft);
+  color: var(--tao-warning-text);
+}
+
+.workspace-stat__icon mat-icon {
+  width: 19px;
+  height: 19px;
+  font-size: 19px;
+}
+
+.workspace-stat dt {
+  margin: 0;
+  color: var(--tao-text-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.workspace-stat dd {
+  margin: 2px 0 0;
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+@media (max-width: 860px) {
+  .workspace-hero__top {
+    align-items: flex-start;
+  }
+
+  .workspace-hero__actions {
+    width: 100%;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .workspace-hero {
+    padding: 20px 18px;
+    border-radius: var(--tao-radius-xl, 16px);
+  }
+
+  .workspace-hero__copy {
+    gap: 12px;
+  }
+
+  .workspace-hero__icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    border-radius: 12px;
+  }
+
+  .workspace-hero__status {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tao-skeleton::after {
+    animation: none;
   }
 }

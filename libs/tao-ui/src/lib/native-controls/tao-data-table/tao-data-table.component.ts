@@ -33,8 +33,6 @@ import {
 
   templateUrl: './tao-data-table.component.html',
 
-  styleUrl: './tao-data-table.component.scss',
-
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaoDataTableComponent<T extends object = object> {

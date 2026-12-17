@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { catchError, EMPTY } from 'rxjs';
 
 import { AuthStore } from '@tao/core';
@@ -8,7 +9,7 @@ import { HiringStrategyEdit } from '../hiring-strategy-edit/hiring-strategy-edit
 import { HiringStrategyDto } from '../../models/hiring-strategy.models';
 
 @Component({
-  imports: [HiringStrategyEdit],
+  imports: [HiringStrategyEdit, MatIconModule],
   selector: 'tao-hiring-strategy-create',
   styleUrl: './hiring-strategy-create.scss',
   templateUrl: './hiring-strategy-create.html',

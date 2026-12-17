@@ -65,6 +65,8 @@
       characters.
     } @else if (ngControl?.errors?.['email']) {
       Enter a valid {{ label().toLowerCase() }}.
+    } @else if (ngControl?.errors?.['pattern']) {
+      Enter a valid {{ label().toLowerCase() }}.
     }
   </div>
 }

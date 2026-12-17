@@ -16,7 +16,6 @@ import { TaoButtonComponent, ToasterService } from '@tao/ui';
   imports: [TaoButtonComponent, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './assessment-landing.page.html',
-  styleUrl: './assessment-landing.page.scss',
 })
 export class AssessmentLandingPage {
   readonly store = inject(AssessmentSessionStore);

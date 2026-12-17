@@ -1,26 +1,36 @@
 <form class="job-profile-form" [formGroup]="form" (ngSubmit)="submit()">
   <tao-card class="form-card">
     <div class="card-header">
-      <h2>Job profile</h2>
-      <p>Give the hiring team a clear, complete Job Description.</p>
+      <span class="card-header__step">ROLE INPUT</span>
+      <h2>Job description</h2>
+      <p>Describe the role, core responsibilities, required skills, and ideal experience.</p>
     </div>
 
     <div class="form-stack">
       <tao-textarea
         label="Description"
-        placeholder="Provide the complete job description."
+        placeholder="Example: Lead a cross-functional product team, own delivery from discovery through launch, and collaborate with engineering, design, and operations..."
         formControlName="description"
-        [rows]="6"
+        [rows]="12"
         [showErrors]="showValidationErrors()"
         [required]="true"
-        [disabled]="disabled()"
       />
+
+      <div class="description-guidance" aria-label="Job description guidance">
+        <span>Include</span>
+        <ul>
+          <li>Primary responsibilities</li>
+          <li>Required capabilities</li>
+          <li>Relevant experience</li>
+        </ul>
+      </div>
     </div>
   </tao-card>
+
   @if (!disabled()) {
     <div class="form-actions">
       <tao-button type="button" label="Cancel" appearance="outlined" (click)="cancel()" />
-      <tao-button type="submit" label="Save job profile" appearance="filled" color="primary" />
+      <tao-button type="submit" label="Generate job profile" appearance="filled" color="primary" />
     </div>
   }
 </form>

@@ -38,10 +38,9 @@ describe('CandidateShellComponent', () => {
     expect(fixture.componentInstance.loading()).toBe(true);
   });
 
-  it('renders the route outlet and theme switcher', () => {
+  it('renders the route outlet', () => {
     const host = fixture.nativeElement as HTMLElement;
     expect(host.querySelector('router-outlet')).toBeTruthy();
-    expect(host.querySelector('tao-theme-switcher')).toBeTruthy();
   });
 
   it('does not warn about focus loss before the assessment starts', () => {

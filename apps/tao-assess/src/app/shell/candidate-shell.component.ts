@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AppConfigService, HttpLoadingService } from '@tao/core';
-import { TaoLoadingStateComponent, TaoThemeSwitcherComponent } from '@tao/ui';
+import { TaoLoadingStateComponent } from '@tao/ui';
 import { AssessmentNavigationService } from '../core/assessment-navigation.service';
 import { AssessmentSessionStore } from '../core/assessment-session.store';
 
 @Component({
   selector: 'tao-candidate-shell',
   standalone: true,
-  imports: [RouterOutlet, TaoLoadingStateComponent, TaoThemeSwitcherComponent],
+  imports: [RouterOutlet, TaoLoadingStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './candidate-shell.component.html',
   styleUrl: './candidate-shell.component.scss',

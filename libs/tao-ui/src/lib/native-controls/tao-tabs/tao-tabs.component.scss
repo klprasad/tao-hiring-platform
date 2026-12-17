@@ -1,10 +1,76 @@
+:host {
+  display: block;
+  font-family: var(--tao-font-family);
+}
+
 .tab-content {
   padding: 20px 0;
 }
 
+:host ::ng-deep .mat-mdc-tab-header {
+  border-bottom: 1px solid var(--tao-border);
+  background: transparent;
+}
 
-/* TAO enterprise control refinement */
-:host { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+:host ::ng-deep .mat-mdc-tab-label-container {
+  background: transparent;
+}
 
-:host ::ng-deep .mat-mdc-tab .mdc-tab__text-label { font-weight: 600; }
-:host ::ng-deep .mat-mdc-tab-header { border-bottom: 1px solid #e8edf4; }
+:host ::ng-deep .mat-mdc-tab {
+  min-width: auto;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--tao-radius-sm, 8px) var(--tao-radius-sm, 8px) 0 0;
+  color: var(--tao-text-muted);
+  font-family: var(--tao-font-family);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 1;
+  transition:
+    color var(--tao-transition-fast),
+    background-color var(--tao-transition-fast);
+}
+
+:host ::ng-deep .mat-mdc-tab:hover {
+  background: var(--tao-surface-muted);
+  color: var(--tao-text);
+}
+
+:host ::ng-deep .mat-mdc-tab .mdc-tab__text-label {
+  color: inherit;
+  font-weight: inherit;
+}
+
+:host ::ng-deep .mat-mdc-tab.mdc-tab--active {
+  color: var(--tao-primary-text);
+}
+
+:host ::ng-deep .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+  color: var(--tao-primary-text);
+  font-weight: 600;
+}
+
+:host ::ng-deep .mat-mdc-tab .mat-mdc-tab-ripple,
+:host ::ng-deep .mat-mdc-tab .mdc-tab__ripple {
+  border-radius: inherit;
+}
+
+:host
+  ::ng-deep
+  .mat-mdc-tab-header
+  .mat-mdc-tab-label-container
+  .mdc-tab-indicator__content--underline {
+  height: 2px;
+  border-radius: 999px;
+  border-top-width: 2px;
+  border-color: var(--tao-primary);
+}
+
+:host ::ng-deep .mat-mdc-tab-body-wrapper {
+  color: var(--tao-text-secondary);
+}
+
+:host ::ng-deep .mat-mdc-tab-body-content {
+  overflow-x: hidden;
+}

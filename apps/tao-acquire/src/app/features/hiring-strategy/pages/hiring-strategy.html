@@ -1,9 +1,31 @@
 <section class="hiring-workspace">
-  <header class="hiring-workspace__hero">
-    <div>
-      <span class="workspace-kicker">CAMPAIGN WORKFLOW / STRATEGY</span>
-      <h1>Hiring strategy</h1>
-      <p>Review the candidate profile and screening threshold for this campaign.</p>
+  <header class="workspace-hero">
+    <span class="workspace-hero__glow" aria-hidden="true"></span>
+    <div class="workspace-hero__top">
+      <div class="workspace-hero__copy">
+        <span class="workspace-hero__icon" aria-hidden="true"><mat-icon>tune</mat-icon></span>
+        <div class="workspace-hero__text">
+          <span class="workspace-hero__eyebrow">
+            <span class="workspace-hero__dot" aria-hidden="true"></span>
+            CAMPAIGN WORKFLOW / STRATEGY
+          </span>
+          <h1>Hiring strategy</h1>
+          <p>Review the candidate profile and screening threshold for this campaign.</p>
+        </div>
+      </div>
+
+      @if (strategy(); as currentStrategy) {
+        <div class="workspace-hero__actions">
+          <span
+            class="workspace-hero__status"
+            [class.workspace-hero__status--success]="currentStrategy.status === 'Approved'"
+            [class.workspace-hero__status--warning]="currentStrategy.status !== 'Approved'"
+          >
+            <span class="workspace-hero__status-dot" aria-hidden="true"></span>
+            {{ currentStrategy.status === 'Approved' ? 'Approved' : 'Review required' }}
+          </span>
+        </div>
+      }
     </div>
   </header>
 

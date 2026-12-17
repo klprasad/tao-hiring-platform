@@ -1,31 +1,137 @@
-<section class="dashboard-page">
+<main class="dashboard">
   <header class="dashboard-hero">
     <div class="dashboard-hero__copy">
-      <span class="dashboard-kicker">TAO ACQUIRE / WORKSPACE</span>
+      <span class="dashboard-kicker"
+        ><span class="dashboard-kicker__dot"></span>TAO Acquire · AI workspace</span
+      >
       <h1>Good morning, {{ user()?.firstName }} {{ user()?.lastName }}</h1>
-      <p>Your hiring work, priorities and campaign momentum in one place.</p>
+      <p>Your hiring work, priorities and campaign momentum in one calm view.</p>
     </div>
     <tao-button label="Create campaign" icon="add" color="primary" (click)="createCampaign()" />
   </header>
 
-  <section class="dashboard-metrics" aria-label="Hiring overview">
-    <tao-card><div class="metric-label"><span class="metric-icon metric-icon--blue"><mat-icon>work_outline</mat-icon></span>Open campaigns</div><strong>12</strong><small>+2 created this month</small></tao-card>
-    <tao-card><div class="metric-label"><span class="metric-icon metric-icon--violet"><mat-icon>groups</mat-icon></span>Candidates in review</div><strong>248</strong><small>18 need your attention</small></tao-card>
-    <tao-card><div class="metric-label"><span class="metric-icon metric-icon--green"><mat-icon>fact_check</mat-icon></span>Active assessments</div><strong>36</strong><small>94% completion rate</small></tao-card>
+  <section class="dashboard-kpis" aria-label="Hiring overview">
+    <article class="kpi-card kpi-card--indigo">
+      <header class="kpi-card__head">
+        <span class="kpi-card__icon" aria-hidden="true"><mat-icon>work_outline</mat-icon></span>
+        <span class="kpi-card__label">Open campaigns</span>
+      </header>
+      <strong class="kpi-card__value">12</strong>
+      <small class="kpi-card__meta"
+        ><span class="kpi-card__trend">+2</span> created this month</small
+      >
+    </article>
+
+    <article class="kpi-card kpi-card--violet">
+      <header class="kpi-card__head">
+        <span class="kpi-card__icon" aria-hidden="true"><mat-icon>groups</mat-icon></span>
+        <span class="kpi-card__label">Candidates in review</span>
+      </header>
+      <strong class="kpi-card__value">248</strong>
+      <small class="kpi-card__meta"
+        ><span class="kpi-card__trend kpi-card__trend--attention">18</span> need your
+        attention</small
+      >
+    </article>
+
+    <article class="kpi-card kpi-card--emerald">
+      <header class="kpi-card__head">
+        <span class="kpi-card__icon" aria-hidden="true"><mat-icon>fact_check</mat-icon></span>
+        <span class="kpi-card__label">Active assessments</span>
+      </header>
+      <strong class="kpi-card__value">36</strong>
+      <small class="kpi-card__meta"
+        ><span class="kpi-card__trend kpi-card__trend--success">94%</span> completion rate</small
+      >
+    </article>
   </section>
 
-  <div class="dashboard-columns">
-    <section class="dashboard-panel dashboard-panel--attention">
-      <div class="dashboard-panel__heading"><div><span class="dashboard-kicker">PRIORITIES</span><h2>Needs your attention</h2><p>Items waiting for a recruiter action</p></div><span class="attention-count">3</span></div>
-      <div class="attention"><span class="attention-icon attention-icon--amber"><mat-icon>fact_check</mat-icon></span><div><strong>Senior Product Designer</strong><small>7 candidates are ready for shortlist review</small></div><tao-button label="Review" appearance="text" /></div>
-      <div class="attention"><span class="attention-icon attention-icon--blue"><mat-icon>rule</mat-icon></span><div><strong>Backend Engineer</strong><small>Assessment strategy needs approval</small></div><tao-button label="Open" appearance="text" /></div>
-      <div class="attention"><span class="attention-icon attention-icon--green"><mat-icon>description</mat-icon></span><div><strong>Growth Marketing Lead</strong><small>New resumes were imported recently</small></div><tao-button label="View" appearance="text" /></div>
+  <div class="dashboard-grid">
+    <section class="panel panel--ai" aria-labelledby="priorities-title">
+      <header class="panel__head">
+        <div class="panel__heading">
+          <span class="panel__kicker">Priorities</span>
+          <h2 id="priorities-title">Needs your attention</h2>
+          <p>Items waiting for a recruiter action.</p>
+        </div>
+        <span class="tao-ai-badge">AI prioritized</span>
+      </header>
+
+      <ul class="priority-list">
+        <li class="priority-item">
+          <span class="priority-item__icon priority-item__icon--amber" aria-hidden="true"
+            ><mat-icon>fact_check</mat-icon></span
+          >
+          <div class="priority-item__copy">
+            <strong>Senior Product Designer</strong>
+            <small>7 candidates are ready for shortlist review</small>
+          </div>
+          <tao-button label="Review" appearance="text" />
+        </li>
+        <li class="priority-item">
+          <span class="priority-item__icon priority-item__icon--indigo" aria-hidden="true"
+            ><mat-icon>rule</mat-icon></span
+          >
+          <div class="priority-item__copy">
+            <strong>Backend Engineer</strong>
+            <small>Assessment strategy needs approval</small>
+          </div>
+          <tao-button label="Open" appearance="text" />
+        </li>
+        <li class="priority-item">
+          <span class="priority-item__icon priority-item__icon--violet" aria-hidden="true"
+            ><mat-icon>description</mat-icon></span
+          >
+          <div class="priority-item__copy">
+            <strong>Growth Marketing Lead</strong>
+            <small>New resumes were imported recently</small>
+          </div>
+          <tao-button label="View" appearance="text" />
+        </li>
+      </ul>
     </section>
-    <section class="dashboard-panel dashboard-panel--campaigns">
-      <div class="dashboard-panel__heading"><div><span class="dashboard-kicker">LIVE WORK</span><h2>Active campaigns</h2><p>Current hiring activity across your roles</p></div></div>
-      <div class="campaign"><span class="campaign-avatar">PD</span><span><strong>Senior Product Designer</strong><small>12 candidates · Updated today</small></span><b>Active</b></div>
-      <div class="campaign"><span class="campaign-avatar">BE</span><span><strong>Backend Engineer</strong><small>42 candidates · Updated yesterday</small></span><b>Active</b></div>
-      <div class="campaign"><span class="campaign-avatar">CS</span><span><strong>Customer Success Lead</strong><small>28 candidates · Updated Aug 29</small></span><b class="campaign-status--draft">Draft</b></div>
+
+    <section class="panel" aria-labelledby="campaigns-title">
+      <header class="panel__head">
+        <div class="panel__heading">
+          <span class="panel__kicker">Live work</span>
+          <h2 id="campaigns-title">Active campaigns</h2>
+          <p>Current hiring activity across your roles.</p>
+        </div>
+      </header>
+
+      <ul class="campaign-list">
+        <li class="campaign-item">
+          <span class="campaign-item__avatar campaign-item__avatar--indigo" aria-hidden="true"
+            >PD</span
+          >
+          <span class="campaign-item__copy">
+            <strong>Senior Product Designer</strong>
+            <small>12 candidates · Updated today</small>
+          </span>
+          <span class="status-pill status-pill--active">Active</span>
+        </li>
+        <li class="campaign-item">
+          <span class="campaign-item__avatar campaign-item__avatar--violet" aria-hidden="true"
+            >BE</span
+          >
+          <span class="campaign-item__copy">
+            <strong>Backend Engineer</strong>
+            <small>42 candidates · Updated yesterday</small>
+          </span>
+          <span class="status-pill status-pill--active">Active</span>
+        </li>
+        <li class="campaign-item">
+          <span class="campaign-item__avatar campaign-item__avatar--slate" aria-hidden="true"
+            >CS</span
+          >
+          <span class="campaign-item__copy">
+            <strong>Customer Success Lead</strong>
+            <small>28 candidates · Updated Aug 29</small>
+          </span>
+          <span class="status-pill status-pill--draft">Draft</span>
+        </li>
+      </ul>
     </section>
   </div>
-</section>
+</main>

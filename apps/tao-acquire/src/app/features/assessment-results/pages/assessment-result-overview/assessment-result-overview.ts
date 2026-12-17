@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { Subject, catchError, finalize, of, switchMap, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
@@ -39,6 +40,7 @@ interface CandidateResultRow {
   selector: 'tao-assessment-result-overview',
   standalone: true,
   imports: [
+    MatIconModule,
     TaoCardComponent,
     TaoDataTableComponent,
     TaoEmptyStateComponent,

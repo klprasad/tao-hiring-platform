@@ -1,21 +1,33 @@
 <main class="assessment-results-page">
-  <header class="assessment-results-page__hero">
-    <div>
-      <span class="workspace-kicker">CAMPAIGN WORKFLOW / EVALUATION</span>
-      <h1>Assessment results</h1>
-      <p>Review candidate outcomes, round performance, and question-level evidence.</p>
+  <header class="workspace-hero">
+    <span class="workspace-hero__glow" aria-hidden="true"></span>
+    <div class="workspace-hero__top">
+      <div class="workspace-hero__copy">
+        <span class="workspace-hero__icon" aria-hidden="true"><mat-icon>insights</mat-icon></span>
+        <div class="workspace-hero__text">
+          <span class="workspace-hero__eyebrow">
+            <span class="workspace-hero__dot" aria-hidden="true"></span>
+            CAMPAIGN WORKFLOW / EVALUATION
+          </span>
+          <h1>Assessment results</h1>
+          <p>Review candidate outcomes, round performance, and question-level evidence.</p>
+        </div>
+      </div>
+
+      @if (selectedCandidate()) {
+        <div class="workspace-hero__actions">
+          <tao-button
+            label="Back to candidates"
+            icon="arrow_back"
+            appearance="outlined"
+            color="basic"
+            size="small"
+            tooltip="Back to candidates"
+            (click)="backToCandidates()"
+          />
+        </div>
+      }
     </div>
-    @if (selectedCandidate()) {
-      <tao-button
-        label="Back to candidates"
-        icon="arrow_back"
-        appearance="outlined"
-        color="basic"
-        size="small"
-        tooltip="Back to candidates"
-        (click)="backToCandidates()"
-      />
-    }
   </header>
 
   @if (loadingCandidates()) {

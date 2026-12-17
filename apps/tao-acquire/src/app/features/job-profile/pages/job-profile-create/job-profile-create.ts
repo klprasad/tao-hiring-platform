@@ -1,5 +1,6 @@
 import { Component, inject, output, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { catchError, EMPTY, map } from 'rxjs';
 
 import { TaoButtonComponent, ToasterService } from '@tao/ui';
@@ -13,7 +14,7 @@ import { JobProfileFormValue, JobProfileVm } from '../../models/job-profile.vm';
 
 @Component({
   selector: 'tao-job-profile-create',
-  imports: [TaoButtonComponent, JobProfileFormComponent],
+  imports: [TaoButtonComponent, MatIconModule, JobProfileFormComponent],
   templateUrl: './job-profile-create.html',
   styleUrl: './job-profile-create.scss',
 })

@@ -137,6 +137,8 @@
 
 .detail-metrics {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 .metric-grid tao-card,
@@ -144,6 +146,16 @@
 .detail-metrics tao-card {
   display: block;
   min-width: 0;
+}
+
+/* Every card in a grid row must fill the stretched grid cell so cards
+   showing counts / metrics always share the same visual size. */
+:host ::ng-deep .metric-grid > tao-card .card,
+:host ::ng-deep .comparison-metrics > tao-card .card,
+:host ::ng-deep .detail-metrics > tao-card .card,
+:host ::ng-deep .summary-grid > tao-card .card,
+:host ::ng-deep .analysis-grid > tao-card .card {
+  height: 100%;
 }
 
 .metric-card {
@@ -375,56 +387,58 @@
   min-width: 0;
 }
 
-.candidate-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(280px, 0.8fr);
-  align-items: start;
-  gap: 15px;
-}
-
-.candidate-identity {
+:host ::ng-deep .detail-metrics .detail-metric .card {
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 2px 0 16px;
-  border-bottom: 1px solid #edf0f5;
-}
-.candidate-avatar {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border-radius: 50%;
-  background: #eeebff;
-  color: #5846be;
-  font-size: 15px;
-  font-weight: 750;
-}
-.candidate-identity strong,
-.candidate-identity small {
-  display: block;
-}
-.candidate-identity strong {
-  color: #27344a;
-  font-size: 12px;
-}
-.candidate-identity small {
-  margin-top: 4px;
-  color: #748197;
-  font-size: 10px;
-}
-
-.candidate-facts {
-  margin: 4px 0 0;
-}
-.candidate-facts div {
-  display: flex;
-  align-items: center;
+  min-height: 132px;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid #f0f2f6;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 5%);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
 }
+
+:host ::ng-deep .detail-metrics .detail-metric:hover .card {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgb(15 23 42 / 9%);
+}
+
+:host ::ng-deep .detail-metrics .detail-metric--blue .card {
+  border-top: 3px solid #3b82f6;
+  background: #f7fbff;
+}
+
+:host ::ng-deep .detail-metrics .detail-metric--violet .card {
+  border-top: 3px solid #0f766e;
+  background: #f4fbfa;
+}
+
+:host ::ng-deep .detail-metrics .detail-metric--green .card {
+  border-top: 3px solid #22a06b;
+  background: #f5fbf7;
+}
+
+:host ::ng-deep .detail-metrics .detail-metric--mint .card {
+  border-top: 3px solid #14b8a6;
+  background: #f2fbfa;
+}
+
+:host ::ng-deep .detail-metrics .detail-metric--amber .card {
+  border-top: 3px solid #e7a12d;
+  background: #fffaf1;
+}
+
+.detail-metrics .metric-icon--violet {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
 .candidate-facts dt {
   color: #67758a;
   font-size: 11px;
@@ -514,16 +528,21 @@
 }
 
 .candidate-profile .candidate-avatar {
+  display: grid;
   flex: 0 0 42px;
   width: 42px;
   height: 42px;
+  place-items: center;
   background: #eeebff;
   color: #5946c5;
   font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .candidate-profile__identity {
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .candidate-profile__identity h2 {
@@ -886,21 +905,20 @@
 .campaign-detail-toolbar {
   display: flex;
   align-items: flex-end;
-  justify-content: flex-end;
-  margin: 0 0 14px;
-}
-
-:host ::ng-deep .campaign-detail-toolbar tao-select {
-  display: block;
-  width: min(100%, 310px);
+  flex: 0 0 auto;
 }
 
 .campaign-detail-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  margin: 0 0 13px;
+  gap: 18px;
+  margin: 0 0 18px;
+  padding: 18px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 4%);
 }
 
 .campaign-detail-identity {
@@ -920,10 +938,10 @@
   width: 42px;
   height: 42px;
   place-items: center;
-  border: 1px solid #e5e0fb;
-  border-radius: 10px;
-  background: #f2efff;
-  color: #5b48cb;
+  border: 1px solid var(--tao-primary-border);
+  border-radius: 11px;
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary);
 }
 
 .campaign-detail-identity__icon mat-icon {
@@ -945,30 +963,31 @@
 
 .campaign-detail-heading h3 {
   margin: 0;
-  color: #202e44;
-  font-size: 17px;
-  font-weight: 750;
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 .campaign-detail-heading > div > p:last-child {
   margin: 5px 0 0;
-  color: #738096;
-  font-size: 10px;
+  color: #64748b;
+  font-size: 12px;
 }
 
 .campaign-status {
   flex: 0 0 auto;
   padding: 6px 9px;
-  border: 1px solid #d3ead9;
-  border-radius: 5px;
-  background: #eef8f0;
-  color: #28774a;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  background: #f0fdf4;
+  color: #166534;
   font-size: 10px;
   font-weight: 700;
 }
 
 .campaign-detail-summaries {
-  margin-top: 4px;
+  gap: 16px;
+  margin-top: 0;
 }
 
 .campaign-detail-summaries > tao-card {
@@ -1102,14 +1121,29 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .candidate-profile__main {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 13px;
+  }
+  .candidate-profile__identity {
+    grid-column: 2;
   }
   .candidate-profile__badges {
-    width: 100%;
-    margin-left: 55px;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    width: auto;
+    margin-left: 0;
   }
   .candidate-profile__identity h2 {
     font-size: 16px;
+  }
+  .candidate-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .candidate-tab {
+    padding: 0 10px;
   }
   .assessment-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));

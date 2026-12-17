@@ -229,11 +229,24 @@
   }
 
   @if (activeTab() === 2) {
-    <section class="view-heading" aria-labelledby="view-title">
-      <div>
-        <h2 id="view-title">Campaign Details</h2>
-        <p>Campaign-level ROI and activity breakdown.</p>
+    <section class="campaign-detail-toolbar-row" aria-labelledby="campaign-detail-title">
+      <div class="campaign-detail-toolbar-row__copy">
+        <span class="campaign-detail-eyebrow">CAMPAIGN ROI</span>
+        <h2 id="campaign-detail-title">Campaign performance</h2>
+        <p>Business impact, hiring activity and AI usage for a selected campaign.</p>
       </div>
+      @if (!campaignsLoading() && !campaignsError() && campaigns().length) {
+        <div class="campaign-detail-toolbar">
+          <tao-select
+            [formControl]="selectedCampaignControl"
+            [options]="campaigns()"
+            [optionLabel]="campaignOptionLabel"
+            [optionValue]="campaignOptionValue"
+            label="Campaign"
+            [labelAbove]="true"
+          />
+        </div>
+      }
     </section>
     @if (campaignsLoading()) {
       <p class="data-state" role="status">Loading campaigns...</p>
@@ -245,17 +258,6 @@
         message="No campaign ROI records were returned for the selected reporting period."
       />
     } @else {
-      <div class="campaign-detail-toolbar">
-        <tao-select
-          [formControl]="selectedCampaignControl"
-          [options]="campaigns()"
-          [optionLabel]="campaignOptionLabel"
-          [optionValue]="campaignOptionValue"
-          label="Campaign"
-          [labelAbove]="true"
-        />
-      </div>
-
       @if (campaignDetailLoading()) {
         <p class="data-state" role="status">Loading campaign ROI details...</p>
       } @else if (campaignDetailError()) {

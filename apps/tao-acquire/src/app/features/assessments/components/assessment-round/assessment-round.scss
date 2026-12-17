@@ -1,16 +1,382 @@
+/* Assessment round workspace refinements */
+:host {
+  display: block;
+  min-width: 0;
+}
+
 .round-card {
-  background: var(--tao-color-fff);
-  border: 1px solid var(--tao-color-e0e6e2);
-  border-radius: var(--tao-radius-14px);
-  overflow: hidden;
-  transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
 }
 
 .round-card:hover {
-  border-color: var(--tao-color-cbd8d1);
-  box-shadow: 0 4px 18px var(--tao-color-rgba-30-50-40-0-06);
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 18px rgb(15 23 42 / 5%);
+}
+
+.round-card__header {
+  min-height: 72px;
+  gap: 14px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #edf1f6;
+  background: #f8fafc;
+}
+
+.round-number {
+  width: 38px;
+  height: 38px;
+  flex-basis: 38px;
+  border: 1px solid #99f6e4;
+  border-radius: 8px;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.round-card--alternate .round-number {
+  border-color: #ddd6fe;
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.round-title-row h3 {
+  color: #17243a;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.round-meta {
+  gap: 14px;
+}
+
+.round-meta span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.difficulty {
+  border-radius: 999px;
+}
+
+.competency-section {
+  padding: 16px 18px 18px;
+}
+
+.competency-header {
+  margin-bottom: 8px;
+}
+
+.competency-header h4 {
+  color: #64748b;
+  font-size: 9px;
+}
+
+.competency-header > span {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.competency {
+  min-height: 42px;
+  border-bottom-color: #edf1f6;
+}
+
+.competency__name {
+  color: #334155;
+  font-size: 12px;
+}
+
+.competency-icon {
+  width: 20px;
+  height: 20px;
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.competency .priority {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.competency .priority--low {
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.competency .priority--medium {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.competency .priority--high {
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.pass-score {
+  color: #64748b;
+}
+
+.round-card__header--editing {
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.round-edit-title h3 {
+  color: #17243a;
+}
+
+.round-edit-title p {
+  color: #64748b;
+}
+
+.round-fields {
+  padding: 18px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.competency-edit-section {
+  padding: 18px;
+}
+
+.competency-edit-header h4 {
+  color: #64748b;
+  font-size: 9px;
+}
+
+@media (max-width: 700px) {
+  .round-card__header {
+    align-items: flex-start;
+  }
+
+  .round-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .round-card__header,
+  .round-card__header--editing {
+    flex-wrap: wrap;
+  }
+
+  .round-actions {
+    margin-left: 52px;
+  }
+
+  .round-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .competency {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 0;
+  }
+}
+
+/* ==========================================================================
+   Assessment round card — v2
+   ========================================================================== */
+:host {
+  font-family: var(--tao-font-family);
+}
+
+.round-card {
+  overflow: hidden;
+  border: 1px solid var(--tao-border);
+  border-radius: var(--tao-radius-xl, 16px);
+  background: var(--tao-surface);
+  box-shadow: var(--tao-shadow-xs);
+  transition:
+    border-color var(--tao-transition),
+    box-shadow var(--tao-transition);
+}
+
+.round-card:hover {
+  border-color: var(--tao-border-strong);
+  box-shadow: var(--tao-shadow-sm);
+}
+
+.round-card__header {
+  min-height: 0;
+  gap: 14px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--tao-border-subtle);
+  background: var(--tao-surface);
+}
+
+.round-number {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1px solid var(--tao-primary-border);
+  border-radius: 12px;
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary-text);
+  font-family: var(--tao-font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.round-card--alternate .round-number {
+  border-color: #ddd6fe;
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.round-title-row h3 {
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.round-meta span {
+  gap: 6px;
+  color: var(--tao-text-muted);
+  font-size: 11.5px;
+}
+
+.difficulty {
+  padding: 3px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.difficulty--medium {
+  border-color: var(--tao-warning-border);
+  background: var(--tao-warning-soft);
+  color: var(--tao-warning-text);
+}
+
+.difficulty--hard {
+  border-color: var(--tao-error-border);
+  background: var(--tao-error-soft);
+  color: var(--tao-error-text);
+}
+
+.difficulty--easy {
+  border-color: var(--tao-success-border);
+  background: var(--tao-success-soft);
+  color: var(--tao-success-text);
+}
+
+.competency-section {
+  padding: 16px 20px 20px;
+}
+
+.competency-header {
+  margin-bottom: 8px;
+}
+
+.competency-header h4,
+.competency-edit-header h4 {
+  color: var(--tao-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.competency-header > span {
+  border-radius: 999px;
+  background: var(--tao-surface-sunken);
+  color: var(--tao-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.competency {
+  min-height: 44px;
+  border-bottom-color: var(--tao-border-subtle);
+}
+
+.competency__name {
+  color: var(--tao-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.competency-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary);
+}
+
+.competency .priority {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.competency .priority--low {
+  background: var(--tao-primary-soft);
+  color: var(--tao-primary-text);
+}
+
+.competency .priority--medium {
+  background: var(--tao-warning-soft);
+  color: var(--tao-warning-text);
+}
+
+.competency .priority--high {
+  background: var(--tao-error-soft);
+  color: var(--tao-error-text);
+}
+
+.pass-score {
+  color: var(--tao-text-muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.round-card__header--editing {
+  border-bottom: 1px solid var(--tao-border-subtle);
+  background: var(--tao-surface-muted);
+}
+
+.round-edit-title h3 {
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.round-edit-title p {
+  color: var(--tao-text-muted);
+  font-size: 12px;
+}
+
+.round-fields {
+  padding: 20px;
+  border-bottom: 1px solid var(--tao-border-subtle);
+}
+
+.competency-edit-section {
+  padding: 20px;
+}
+
+.competency-edit-header p {
+  color: var(--tao-text-muted);
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .round-card {
+    transition: none;
+  }
 }
 
 /* ================================================================
@@ -306,14 +672,17 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  width: 100%;
 }
 
-.form-field label {
+.form-field > label {
+  height: 16px;
+  margin: 0;
+
   color: var(--tao-color-596660);
-
   font-size: 11px;
+  line-height: 16px;
   font-weight: 700;
-
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -532,59 +901,3 @@
     justify-self: end;
   }
 }
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-}
-
-.form-field > label {
-  height: 16px;
-  margin: 0;
-
-  color: var(--tao-color-596660);
-  font-size: 11px;
-  line-height: 16px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* TAO Acquire — enterprise workspace refinement */
-:host { display: block; color: #263449; }
-.page { color: #263449; }
-.page h1, .campaign-header h1 { color: #17243a; letter-spacing: -0.025em; }
-.page h2, .page h3 { color: #263449; letter-spacing: -0.015em; }
-.page p, .page small { color: #64748b; }
-.page tao-card, .campaign-list-card, .candidate-card { display: block; }
-.page .campaign-list-card, .campaign-list-card { background: #fff; border: 1px solid #e5eaf2; border-radius: 14px; box-shadow: 0 2px 8px rgb(15 23 42 / 3%); overflow: hidden; }
-.page input:not([type="checkbox"]):not([type="radio"]), .page textarea, .page select, .search-control input { border-color: #dbe3ee; border-radius: 9px; color: #263449; background: #fff; }
-.page input:focus, .page textarea:focus, .page select:focus, .search-control:focus-within { border-color: var(--mat-sys-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mat-sys-primary) 11%, transparent); outline: none; }
-.page .search-control { background: #fff; border: 1px solid #dbe3ee; border-radius: 9px; }
-.page .status, .page .campaign b, .page .report b { border-radius: 999px; font-weight: 650; }
-.page .candidate, .page .report, .page .attention, .page .campaign { border-color: #edf1f6; }
-.page .avatar { background: var(--mat-sys-primary-container); color: #3858d8; font-weight: 700; }
-.page .upload-area, .page .upload-area__content { border-color: #cbd6f6; background: #f8faff; border-radius: 14px; }
-.page .upload-area__content:hover { background: #f1f5ff; }
-.page .form-actions { border-top: 1px solid #edf1f6; padding-top: 18px; }
-.page .error, .page [role="alert"] { border-radius: 10px; }
-.page .empty-state { color: #8491a5; padding: 36px 20px; text-align: center; }
-.page .metrics { gap: 16px; }
-.page .grid { gap: 18px; }
-.page .metrics strong { color: #17243a; font-variant-numeric: tabular-nums; }
-.page .positive { color: #16845a; }
-.page .screening-update { padding: 10px 14px; background: #f3f6ff; border: 1px solid #e0e7ff; border-radius: 9px; }
-
-
-/* Dashboard and recruiter workbench details */
-.metrics tao-card { min-height: 112px; }
-.metrics tao-card strong { color: #17243a; font-size: 29px; letter-spacing: -0.03em; }
-.grid tao-card, .campaign-list-card { min-width: 0; }
-.campaign-header { background: #fff; border-color: #e5eaf2; border-radius: 14px; box-shadow: 0 2px 8px rgb(15 23 42 / 3%); }
-.campaign-header h1 { color: #17243a; letter-spacing: -0.025em; }
-.campaign-mark { background: var(--mat-sys-primary-container); color: var(--mat-sys-primary); border-radius: 12px; }
-.campaign-list-card { margin-top: 18px; }
-.candidate-card { border-radius: 14px; }
-.candidate-info strong { color: #263449; font-weight: 650; }
-.candidate-date { color: #8491a5; font-size: 12px; }

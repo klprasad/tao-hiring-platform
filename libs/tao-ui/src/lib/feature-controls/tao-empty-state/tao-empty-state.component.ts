@@ -2,6 +2,7 @@ import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'tao-empty-state',
+  host: { class: 'block' },
   templateUrl: './tao-empty-state.component.html',
   styleUrl: './tao-empty-state.component.scss',
 })

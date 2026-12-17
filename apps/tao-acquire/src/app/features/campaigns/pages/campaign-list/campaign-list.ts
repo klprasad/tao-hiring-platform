@@ -3,8 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
-import { CampaignVm, mapCampaignDtoToVm } from '../../models/campaign.model';
-
+import { CampaignStatus, CampaignVm, mapCampaignDtoToVm } from '../../models/campaign.model';
 import {
   TaoButtonComponent,
   TaoDataTableComponent,
@@ -29,96 +28,79 @@ import { CampaignService } from '../../data-access/campaign.service';
 export class CampaignListComponent {
   private readonly router = inject(Router);
   private readonly campaignService = inject(CampaignService);
+
   readonly searchTerm = signal('');
-  // ---------------------------------------------------------
-  // Table Configuration
-  // ---------------------------------------------------------
+  readonly campaigns = signal<CampaignVm[]>([]);
+
   readonly columns: TaoTableColumn<CampaignVm>[] = [
-    {
-      key: 'name',
-      label: 'Name',
-      sortable: true,
-    },
-    {
-      key: 'referenceNumber',
-      label: 'Reference Number',
-      sortable: true,
-    },
-    {
-      key: 'hiringManagerName',
-      label: 'Hiring Manager',
-      sortable: true,
-    },
-    {
-      key: 'recruiterName',
-      label: 'Recruiter',
-      sortable: false,
-    },
-    {
-      key: 'numberOfOpenings',
-      label: 'Number of Openings',
-      sortable: true,
-      align: 'center',
-      type: 'number',
-    },
-
-    {
-      key: 'status',
-      label: 'Status',
-      sortable: true,
-      type: 'status',
-    },
-
+    { key: 'name', label: 'Name', sortable: true },
+    { key: 'referenceNumber', label: 'Reference Number', sortable: true },
+    { key: 'hiringManagerName', label: 'Hiring Manager', sortable: true },
+    { key: 'recruiterName', label: 'Recruiter', sortable: false },
+    { key: 'numberOfOpenings', label: 'Openings', sortable: true, align: 'center', type: 'number' },
+    { key: 'status', label: 'Status', sortable: true, type: 'status' },
     {
       key: 'createdOn',
       label: 'Created On',
       sortable: true,
       type: 'date',
+      formatter: (value) => {
+        if (typeof value !== 'string') return '—';
+        const date = new Date(value);
+        return Number.isNaN(date.getTime())
+          ? value
+          : new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(date);
+      },
     },
   ];
+
   readonly tableConfig: TaoTableConfig = {
     sortable: true,
     sortMode: 'client',
     pagination: true,
     paginationMode: 'client',
     pageSize: 10,
-    pageSizeOptions: [5, 10, 25, 50],
+    pageSizeOptions: [10, 25, 50],
     showFirstLastButtons: true,
     rowHover: true,
     selectable: false,
-    stickyHeader: false,
+    stickyHeader: true,
     density: 'comfortable',
   };
 
-  readonly campaigns = signal<CampaignVm[]>([]);
+  readonly filteredCampaigns = computed(() => {
+    const search = this.searchTerm().trim().toLowerCase();
+    if (!search) return this.campaigns();
 
-  ngOnInit() {
+    return this.campaigns().filter((campaign) =>
+      [
+        campaign.name,
+        campaign.referenceNumber,
+        campaign.hiringManagerName,
+        campaign.recruiterName,
+      ].some((value) => value?.toLowerCase().includes(search)),
+    );
+  });
+
+  readonly campaignSummary = computed(() => ({
+    count: this.campaigns().length,
+    openings: this.campaigns().reduce((total, campaign) => total + campaign.numberOfOpenings, 0),
+    ready: this.campaigns().filter(
+      (campaign) =>
+        campaign.status === CampaignStatus.Ready ||
+        String(campaign.status).toLowerCase() === 'ready',
+    ).length,
+  }));
+
+  ngOnInit(): void {
     this.loadCampaigns();
   }
-  loadCampaigns() {
+
+  loadCampaigns(): void {
     this.campaignService.getAllCampaigns().subscribe((campaigns) => {
       this.campaigns.set(campaigns.map(mapCampaignDtoToVm));
     });
   }
-  // ---------------------------------------------------------
-  // Filtered Campaigns
-  // ---------------------------------------------------------
-
-  readonly filteredCampaigns = computed(() => {
-    const search = this.searchTerm().trim().toLowerCase();
-    return this.campaigns().filter((campaign) => {
-      const matchesSearch = !search || campaign.name.toLowerCase().includes(search);
-      return matchesSearch;
-    });
-  });
-
-  readonly tableRows = computed(
-    () => this.filteredCampaigns() as unknown as Record<string, unknown>[],
-  );
-
-  // ---------------------------------------------------------
-  // Actions
-  // ---------------------------------------------------------
 
   createCampaign(): void {
     this.router.navigate(['/campaigns/create']);
@@ -128,35 +110,11 @@ export class CampaignListComponent {
     this.searchTerm.set((event.target as HTMLInputElement).value);
   }
 
-  openCampaign(campaign: CampaignVm): void {
-    this.router.navigate(['/campaigns', campaign.id]);
-  }
-
-  editCampaign(campaign: CampaignVm): void {
-    this.router.navigate(['/campaigns', campaign.id, 'edit']);
-  }
-
-  onRowAction(event: { action: string; row: CampaignVm }): void {
-    switch (event.action) {
-      case 'open':
-        this.openCampaign(event.row);
-        break;
-
-      case 'edit':
-        this.editCampaign(event.row);
-        break;
-    }
+  clearSearch(): void {
+    this.searchTerm.set('');
   }
 
   onRowClick(event: { row: CampaignVm }): void {
-    this.openCampaign(event.row);
-  }
-
-  // ---------------------------------------------------------
-  // Empty State
-  // ---------------------------------------------------------
-
-  get hasCampaigns(): boolean {
-    return this.filteredCampaigns().length > 0;
+    this.router.navigate(['/campaigns', event.row.id]);
   }
 }

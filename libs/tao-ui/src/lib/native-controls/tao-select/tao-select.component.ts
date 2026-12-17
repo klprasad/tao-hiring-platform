@@ -7,8 +7,9 @@ import { MatSelectModule } from '@angular/material/select';
 @Component({
   selector: 'tao-select',
   imports: [MatFormFieldModule, MatSelectModule],
-  templateUrl: './tao-select.component.html',
+  host: { class: 'block w-full' },
   styleUrl: './tao-select.component.scss',
+  templateUrl: './tao-select.component.html',
 })
 export class TaoSelectComponent<T = string> implements ControlValueAccessor {
   readonly labelAbove = input(false);

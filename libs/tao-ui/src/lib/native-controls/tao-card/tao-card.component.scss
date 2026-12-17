@@ -1,24 +1,57 @@
-.card {
-  background: var(--tao-color-fff);
-  border: 1px solid var(--tao-color-e3e8f0);
-  border-radius: var(--tao-radius-12px);
-  padding: 22px;
-  box-shadow: 0 4px 18px var(--tao-color-rgba-23-32-51-0-03);
+:host {
+  display: block;
+  color: var(--tao-text);
+  font-family: var(--tao-font-family);
 }
+
+.card {
+  position: relative;
+  display: block;
+  padding: 20px;
+  border: 1px solid var(--tao-border);
+  border-radius: var(--tao-radius-xl, 16px);
+  background: var(--tao-surface);
+  box-shadow: var(--tao-shadow-xs);
+  transition:
+    border-color var(--tao-transition),
+    box-shadow var(--tao-transition);
+}
+
+.card:hover {
+  border-color: var(--tao-border-strong);
+  box-shadow: var(--tao-shadow-sm);
+}
+
 .card-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18px;
+  gap: 16px;
+  margin-bottom: 16px;
 }
-h2 {
+
+.card-heading:empty {
+  display: none;
+}
+
+.card-heading h2 {
   margin: 0;
-  font-size: 16px;
+  color: var(--tao-text);
+  font-family: var(--tao-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
 }
 
+@media (min-width: 640px) {
+  .card {
+    padding: 24px;
+  }
+}
 
-/* TAO Enterprise Refresh — shared visual layer */
-
-.card { border-color: #e5eaf2; border-radius: 14px; padding: 22px 24px; box-shadow: 0 2px 8px rgb(25 42 70 / 3%); }
-.card-heading { margin-bottom: 20px; }
-h2 { color: #243247; font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

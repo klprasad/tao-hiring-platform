@@ -36,6 +36,14 @@ export class JobProfileFormComponent {
         this.form.patchValue({ description: profile.originalJobDescription });
       }
     });
+
+    effect(() => {
+      if (this.disabled()) {
+        this.form.disable({ emitEvent: false });
+      } else {
+        this.form.enable({ emitEvent: false });
+      }
+    });
   }
 
   submit(): void {

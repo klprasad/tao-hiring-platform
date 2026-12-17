@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, OnInit, output, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { catchError, EMPTY } from 'rxjs';
 
 import { AuthStore } from '@tao/core';
@@ -10,7 +11,7 @@ import { JobProfileVm, RegenerateJobProfileForm } from '../../models/job-profile
 import { JobProfileFormComponent } from '../../components/job-profile-form/job-profile-form';
 @Component({
   selector: 'tao-job-profile-edit',
-  imports: [JobProfileFormComponent],
+  imports: [JobProfileFormComponent, MatIconModule],
   templateUrl: './job-profile-edit.html',
   styleUrl: './job-profile-edit.scss',
 })
