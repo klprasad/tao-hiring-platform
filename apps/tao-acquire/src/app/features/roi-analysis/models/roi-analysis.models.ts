@@ -47,6 +47,73 @@ export interface OrganizationRoiOverviewDTO {
   activities: unknown[];
 }
 
+export interface CampaignsRoiDTO {
+  campaignId: string;
+  campaignName: string;
+  referenceNumber: string;
+  status: string;
+  numberOfOpenings: number;
+  candidateApplications: number;
+  resumesScreened: number;
+  recommendedCandidates: number;
+  invitationsSent: number;
+  assessmentsEvaluated: number;
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  aiExpenditure: number;
+  missingAiCostCount: number;
+  unsupportedCurrencyEventCount: number;
+  isCostEstimateComplete: boolean;
+  estimatedHoursSaved: number;
+  labourValueSaved: number;
+  estimatedNetValue: number | null;
+  estimatedRoiPercentage: number | null;
+  activities: unknown[];
+}
+
+export interface campaignOverviewRoiDTO {
+  campaignId: string;
+  campaignName: string;
+  referenceNumber: string;
+  status: string;
+  numberOfOpenings: number;
+  from: string;
+  to: string;
+  currencyCode: string;
+  candidateApplications: number;
+  resumesScreened: number;
+  recommendedCandidates: number;
+  invitationsSent: number;
+  assessmentsEvaluated: number;
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  aiExpenditure: number;
+  missingAiCostCount: number;
+  unsupportedCurrencyEventCount: number;
+  isCostEstimateComplete: boolean;
+  hourlyLabourCost: number;
+  estimatedHoursSaved: number;
+  labourValueSaved: number;
+  estimatedNetValue: number | null;
+  estimatedRoiPercentage: number | null;
+  activities: unknown[];
+  aiUsageBreakdown: CampaignAiUsageBreakdownDTO[];
+}
+
+export interface CampaignAiUsageBreakdownDTO {
+  operation: string;
+  providerName: string;
+  modelName: string;
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  aiExpenditure: number;
+  missingAiCostCount: number;
+  unsupportedCurrencyEventCount: number;
+}
+
 export interface CandidateRoiOverViewDTO {
   candidateApplicationId: string;
   campaignId: string;

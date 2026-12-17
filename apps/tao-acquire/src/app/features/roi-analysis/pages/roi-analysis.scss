@@ -11,7 +11,7 @@
 
 .page-actions {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 12px;
 }
 
@@ -362,6 +362,17 @@
 }
 .detail-metrics strong {
   font-size: 20px;
+}
+
+.detail-metric {
+  min-width: 0;
+}
+
+.detail-metric__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
 .candidate-layout {
@@ -834,6 +845,193 @@
   font-weight: 650;
 }
 
+.data-state {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid #e1e7ef;
+  border-radius: 6px;
+  background: #fff;
+  color: #647289;
+  font-size: 12px;
+}
+
+.data-state--error {
+  border-color: #efcaca;
+  background: #fff6f5;
+  color: #9c3d3d;
+}
+
+.comparison-metric {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 60px;
+}
+
+.comparison-metric > div {
+  min-width: 0;
+}
+
+.campaign-table-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 12px;
+}
+
+:host ::ng-deep .campaign-table-toolbar tao-input {
+  display: block;
+  width: min(100%, 280px);
+}
+
+.campaign-detail-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin: 0 0 14px;
+}
+
+:host ::ng-deep .campaign-detail-toolbar tao-select {
+  display: block;
+  width: min(100%, 310px);
+}
+
+.campaign-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 13px;
+}
+
+.campaign-detail-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.campaign-detail-identity > div {
+  min-width: 0;
+}
+
+.campaign-detail-identity__icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #e5e0fb;
+  border-radius: 10px;
+  background: #f2efff;
+  color: #5b48cb;
+}
+
+.campaign-detail-identity__icon mat-icon {
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+}
+
+.campaign-breadcrumb {
+  margin: 0 0 5px;
+  color: #78859a;
+  font-size: 10px;
+}
+
+.campaign-breadcrumb span {
+  padding: 0 4px;
+  color: #a7afbd;
+}
+
+.campaign-detail-heading h3 {
+  margin: 0;
+  color: #202e44;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.campaign-detail-heading > div > p:last-child {
+  margin: 5px 0 0;
+  color: #738096;
+  font-size: 10px;
+}
+
+.campaign-status {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid #d3ead9;
+  border-radius: 5px;
+  background: #eef8f0;
+  color: #28774a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.campaign-detail-summaries {
+  margin-top: 4px;
+}
+
+.campaign-detail-summaries > tao-card {
+  min-width: 0;
+}
+
+.campaign-breakdown-table {
+  width: 100%;
+  min-width: 0;
+}
+
+.campaign-usage-cell {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  min-width: 0;
+  white-space: normal;
+}
+
+.campaign-usage-cell strong {
+  color: #27364d;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.campaign-usage-cell span,
+.campaign-usage-cell small {
+  color: #68768b;
+  font-size: 9px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+:host ::ng-deep .campaign-breakdown-table .table-scroll {
+  overflow-x: hidden;
+}
+
+:host ::ng-deep .campaign-breakdown-table table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.campaign-cost-note {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #f0dfb8;
+  border-radius: 5px;
+  background: #fff9eb;
+  color: #7e642b;
+  font-size: 10px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 @media (max-width: 1100px) {
   .metric-grid,
   .comparison-metrics {
@@ -919,6 +1117,14 @@
   .candidate-details-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .campaign-detail-heading {
+    align-items: flex-start;
+  }
+  .campaign-detail-identity__icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
   .usage-values {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -960,5 +1166,12 @@
   .view-heading p {
     max-width: 245px;
     line-height: 1.5;
+  }
+  .campaign-detail-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  :host ::ng-deep .campaign-detail-toolbar tao-select {
+    width: 100%;
   }
 }

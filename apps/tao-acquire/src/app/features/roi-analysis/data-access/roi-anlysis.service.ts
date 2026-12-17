@@ -10,6 +10,8 @@ import {
   RoiSettingsDTO,
   updateOrgBenchmarksDTO,
   updateRoiSettingsDTO,
+  CampaignsRoiDTO,
+  campaignOverviewRoiDTO,
 } from '../models/roi-analysis.models';
 
 @Injectable({ providedIn: 'root' })
@@ -62,5 +64,22 @@ export class RoiAnalysisService {
     return this.api.get<CandidateAiUsageDTO>(
       `/api/roi/candidates/${encodeURIComponent(candidateApplicationId)}/ai-usage?${query.toString()}`,
     );
+  }
+  getCampaignRoiOverview(
+    campaignId: string,
+    fromDate: string,
+    toDate: string,
+  ): Observable<campaignOverviewRoiDTO> {
+    const query = new URLSearchParams({
+      from: fromDate,
+      to: toDate,
+    });
+    return this.api.get<campaignOverviewRoiDTO>(
+      `/api/campaigns/${encodeURIComponent(campaignId)}/roi?${query.toString()}`,
+    );
+  }
+  getCampaignsRoiOverview(fromDate: string, toDate: string): Observable<CampaignsRoiDTO[]> {
+    const query = new URLSearchParams({ from: fromDate, to: toDate });
+    return this.api.get<CampaignsRoiDTO[]>(`/api/campaigns/roi?${query.toString()}`);
   }
 }

@@ -38,6 +38,16 @@ describe('TaoInputComponent', () => {
     expect(onChange).toHaveBeenCalledWith('Updated value');
   });
 
+  it('emits the changed value for standalone consumers', () => {
+    const valueChanged = vi.fn();
+    component.valueChanged.subscribe(valueChanged);
+    const input = host().querySelector<HTMLInputElement>('input')!;
+    input.value = 'Search term';
+    input.dispatchEvent(new Event('input'));
+
+    expect(valueChanged).toHaveBeenCalledWith('Search term');
+  });
+
   it('marks the control touched on blur', () => {
     const onTouched = vi.fn();
     component.registerOnTouched(onTouched);

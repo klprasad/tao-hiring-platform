@@ -180,10 +180,52 @@
         <p>Compare recruitment efficiency and ROI across campaigns.</p>
       </div>
     </section>
-    <tao-empty-state
-      title="Campaign comparison unavailable"
-      message="The ROI API currently exposes organization totals but no campaign-level ROI comparison endpoint."
-    />
+    @if (campaignsLoading()) {
+      <p class="data-state" role="status">Loading campaign comparison...</p>
+    } @else if (campaignsError()) {
+      <p class="data-state data-state--error" role="alert">{{ campaignsError() }}</p>
+    } @else {
+      <section class="comparison-metrics" aria-label="Campaign comparison summary">
+        @for (metric of campaignComparisonMetrics(); track metric.label) {
+          <tao-card>
+            <div class="comparison-metric">
+              <span class="metric-icon" [class]="'metric-icon metric-icon--' + metric.tone">
+                <mat-icon aria-hidden="true">{{ metric.icon }}</mat-icon>
+              </span>
+              <div>
+                <span class="metric-label">{{ metric.label }}</span>
+                <strong>{{ metric.value }}</strong>
+              </div>
+            </div>
+          </tao-card>
+        }
+      </section>
+
+      <tao-card title="Campaign performance">
+        @if (campaigns().length) {
+          <div class="campaign-table-toolbar">
+            <tao-input
+              label="Search campaigns"
+              placeholder="Search campaigns..."
+              type="search"
+              (valueChanged)="setCampaignSearch($event)"
+            />
+          </div>
+          <tao-data-table
+            [columns]="campaignColumns"
+            [rows]="campaigns()"
+            [filter]="campaignSearch()"
+            [config]="campaignTable"
+            (rowClick)="openCampaignDetails($event.row)"
+          />
+        } @else {
+          <tao-empty-state
+            title="No campaigns in this period"
+            message="No campaign ROI records were returned for the selected reporting period."
+          />
+        }
+      </tao-card>
+    }
   }
 
   @if (activeTab() === 2) {
@@ -193,10 +235,209 @@
         <p>Campaign-level ROI and activity breakdown.</p>
       </div>
     </section>
-    <tao-empty-state
-      title="Campaign details unavailable"
-      message="No campaign ROI detail endpoint is currently available to populate this view."
-    />
+    @if (campaignsLoading()) {
+      <p class="data-state" role="status">Loading campaigns...</p>
+    } @else if (campaignsError()) {
+      <p class="data-state data-state--error" role="alert">{{ campaignsError() }}</p>
+    } @else if (!campaigns().length) {
+      <tao-empty-state
+        title="No campaigns in this period"
+        message="No campaign ROI records were returned for the selected reporting period."
+      />
+    } @else {
+      <div class="campaign-detail-toolbar">
+        <tao-select
+          [formControl]="selectedCampaignControl"
+          [options]="campaigns()"
+          [optionLabel]="campaignOptionLabel"
+          [optionValue]="campaignOptionValue"
+          label="Campaign"
+          [labelAbove]="true"
+        />
+      </div>
+
+      @if (campaignDetailLoading()) {
+        <p class="data-state" role="status">Loading campaign ROI details...</p>
+      } @else if (campaignDetailError()) {
+        <p class="data-state data-state--error" role="alert">{{ campaignDetailError() }}</p>
+      } @else if (campaignDetail()) {
+        <section class="campaign-detail-heading">
+          <div class="campaign-detail-identity">
+            <span class="campaign-detail-identity__icon" aria-hidden="true">
+              <mat-icon>work_outline</mat-icon>
+            </span>
+            <div>
+              <p class="campaign-breadcrumb">
+                Campaigns <span aria-hidden="true">›</span> {{ campaignDetail()!.referenceNumber }}
+              </p>
+              <h3>{{ campaignDetail()!.campaignName }}</h3>
+              <p>
+                Created for {{ formatNumber(campaignDetail()!.numberOfOpenings) }} openings ·
+                {{ campaignDetail()!.from }} – {{ campaignDetail()!.to }}
+              </p>
+            </div>
+          </div>
+          <span class="campaign-status">{{ campaignDetail()!.status }}</span>
+        </section>
+
+        <section class="detail-metrics" aria-label="Campaign ROI metrics">
+          <tao-card class="detail-metric detail-metric--blue">
+            <div class="detail-metric__label">
+              <span class="metric-icon metric-icon--blue"
+                ><mat-icon aria-hidden="true">group_add</mat-icon></span
+              ><span class="metric-label">Applications</span>
+            </div>
+            <strong>{{ formatNumber(campaignDetail()!.candidateApplications) }}</strong>
+          </tao-card>
+          <tao-card class="detail-metric detail-metric--violet">
+            <div class="detail-metric__label">
+              <span class="metric-icon metric-icon--violet"
+                ><mat-icon aria-hidden="true">filter_alt</mat-icon></span
+              ><span class="metric-label">Screened</span>
+            </div>
+            <strong
+              >{{ formatNumber(campaignDetail()!.resumesScreened) }}
+              <small>{{
+                percentOf(
+                  campaignDetail()!.resumesScreened,
+                  campaignDetail()!.candidateApplications
+                )
+              }}</small></strong
+            >
+          </tao-card>
+          <tao-card class="detail-metric detail-metric--green">
+            <div class="detail-metric__label">
+              <span class="metric-icon metric-icon--green"
+                ><mat-icon aria-hidden="true">task_alt</mat-icon></span
+              ><span class="metric-label">Recommended</span>
+            </div>
+            <strong
+              >{{ formatNumber(campaignDetail()!.recommendedCandidates) }}
+              <small>{{
+                percentOf(
+                  campaignDetail()!.recommendedCandidates,
+                  campaignDetail()!.resumesScreened
+                )
+              }}</small></strong
+            >
+          </tao-card>
+          <tao-card class="detail-metric detail-metric--amber">
+            <div class="detail-metric__label">
+              <span class="metric-icon metric-icon--amber"
+                ><mat-icon aria-hidden="true">fact_check</mat-icon></span
+              ><span class="metric-label">Assessments</span>
+            </div>
+            <strong>{{ formatNumber(campaignDetail()!.assessmentsEvaluated) }}</strong>
+          </tao-card>
+          <tao-card class="detail-metric detail-metric--mint">
+            <div class="detail-metric__label">
+              <span class="metric-icon metric-icon--mint"
+                ><mat-icon aria-hidden="true">schedule</mat-icon></span
+              ><span class="metric-label">Hours saved</span>
+            </div>
+            <strong>{{ formatNumber(campaignDetail()!.estimatedHoursSaved) }} h</strong>
+          </tao-card>
+          <tao-card class="detail-metric detail-metric--blue">
+            <div class="detail-metric__label">
+              <span class="metric-icon metric-icon--blue"
+                ><mat-icon aria-hidden="true">memory</mat-icon></span
+              ><span class="metric-label">AI cost</span>
+            </div>
+            <strong>{{
+              formatCurrency(campaignDetail()!.aiExpenditure, campaignDetail()!.currencyCode)
+            }}</strong>
+          </tao-card>
+          <tao-card class="detail-metric detail-metric--green">
+            <div class="detail-metric__label">
+              <span class="metric-icon metric-icon--green"
+                ><mat-icon aria-hidden="true">account_balance_wallet</mat-icon></span
+              ><span class="metric-label">Net value</span>
+            </div>
+            <strong>{{
+              formatCurrency(campaignDetail()!.estimatedNetValue, campaignDetail()!.currencyCode)
+            }}</strong>
+          </tao-card>
+          <tao-card class="detail-metric detail-metric--mint">
+            <div class="detail-metric__label">
+              <span class="metric-icon metric-icon--mint"
+                ><mat-icon aria-hidden="true">trending_up</mat-icon></span
+              ><span class="metric-label">ROI</span>
+            </div>
+            <strong>{{
+              campaignDetail()!.estimatedRoiPercentage === null
+                ? 'Unavailable'
+                : formatNumber(campaignDetail()!.estimatedRoiPercentage) + '%'
+            }}</strong>
+          </tao-card>
+        </section>
+
+        <section class="summary-grid campaign-detail-summaries">
+          <tao-card title="Activity Breakdown">
+            @if (campaignActivityRows().length) {
+              <div class="campaign-breakdown-table">
+                <tao-data-table
+                  [columns]="activityColumns"
+                  [rows]="campaignActivityRows()"
+                  [config]="compactTable"
+                />
+              </div>
+            } @else {
+              <tao-empty-state
+                title="No activity breakdown"
+                message="No activity records were returned for this campaign and period."
+              />
+            }
+          </tao-card>
+          <tao-card title="AI Usage Breakdown">
+            @if (campaignDetail()!.aiUsageBreakdown.length) {
+              <div class="campaign-breakdown-table campaign-usage-breakdown-table">
+                <ng-template #campaignProviderModelCell let-row>
+                  <span class="campaign-usage-cell">
+                    <strong>{{ row.providerName }}</strong>
+                    <span>{{ row.modelName }}</span>
+                  </span>
+                </ng-template>
+                <ng-template #campaignTokensCell let-row>
+                  <span class="campaign-usage-cell">
+                    <strong>{{ formatNumber(row.totalTokens) }} total</strong>
+                    <small>Input {{ formatNumber(row.inputTokens) }}</small>
+                    <small>Output {{ formatNumber(row.outputTokens) }}</small>
+                  </span>
+                </ng-template>
+                <tao-data-table
+                  [columns]="campaignUsageColumns()"
+                  [rows]="campaignDetail()!.aiUsageBreakdown"
+                  [config]="compactTable"
+                />
+              </div>
+            } @else {
+              <tao-empty-state
+                title="No AI usage breakdown"
+                message="No AI usage records were returned for this campaign and period."
+              />
+            }
+          </tao-card>
+        </section>
+
+        @if (
+          !campaignDetail()!.isCostEstimateComplete ||
+          campaignDetail()!.missingAiCostCount > 0 ||
+          campaignDetail()!.unsupportedCurrencyEventCount > 0
+        ) {
+          <p class="campaign-cost-note" role="note">
+            Cost estimate incomplete ·
+            {{ formatNumber(campaignDetail()!.missingAiCostCount) }} missing cost records ·
+            {{ formatNumber(campaignDetail()!.unsupportedCurrencyEventCount) }} unsupported currency
+            events
+          </p>
+        }
+      } @else {
+        <tao-empty-state
+          title="Campaign details unavailable"
+          message="No campaign ROI details were returned for the selected campaign."
+        />
+      }
+    }
   }
 
   @if (activeTab() === 3) {

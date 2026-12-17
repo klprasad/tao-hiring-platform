@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, input } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, input, output } from '@angular/core';
 import { ControlValueAccessor, NgControl } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -22,6 +22,7 @@ export class TaoInputComponent implements ControlValueAccessor {
   readonly prefix = input('');
   readonly suffix = input('');
   readonly showErrors = input(false);
+  readonly valueChanged = output<string>();
 
   protected readonly ngControl = inject(NgControl, { optional: true, self: true });
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
@@ -62,6 +63,7 @@ export class TaoInputComponent implements ControlValueAccessor {
   protected onInput(event: Event): void {
     this.value = (event.target as HTMLInputElement).value;
     this.onChange(this.value);
+    this.valueChanged.emit(this.value);
   }
 
   protected onBlur(): void {

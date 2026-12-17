@@ -1,4 +1,13 @@
-import { DestroyRef, Component, computed, inject, OnInit, signal } from '@angular/core';
+import {
+  DestroyRef,
+  Component,
+  computed,
+  inject,
+  OnInit,
+  signal,
+  TemplateRef,
+  viewChild,
+} from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
@@ -8,6 +17,7 @@ import {
   TaoCardComponent,
   TaoDataTableComponent,
   TaoEmptyStateComponent,
+  TaoInputComponent,
   TaoPageHeaderComponent,
   TaoSelectComponent,
   TaoTableColumn,
@@ -15,6 +25,9 @@ import {
 } from '@tao/ui';
 import { RoiAnalysisService } from '../data-access/roi-anlysis.service';
 import {
+  CampaignAiUsageBreakdownDTO,
+  CampaignsRoiDTO,
+  campaignOverviewRoiDTO,
   CandidateAiUsageItemDTO,
   CandidateRoiOverViewDTO,
   OrganizationRoiOverviewDTO,
@@ -25,6 +38,49 @@ interface DateRangeOption {
   label: string;
   from: string;
   to: string;
+}
+
+function toLocalIsoDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function formatRangeDate(date: Date): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(date);
+}
+
+function createDateRanges(today: Date): DateRangeOption[] {
+  const end = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const threeMonthsAgoMonth = end.getMonth() - 3;
+  const threeMonthsAgoLastDay = new Date(end.getFullYear(), threeMonthsAgoMonth + 1, 0).getDate();
+  const threeMonthsAgo = new Date(
+    end.getFullYear(),
+    threeMonthsAgoMonth,
+    Math.min(end.getDate(), threeMonthsAgoLastDay),
+  );
+  const monthStart = new Date(end.getFullYear(), end.getMonth(), 1);
+  const daysSinceMonday = (end.getDay() + 6) % 7;
+  const weekStart = new Date(end.getFullYear(), end.getMonth(), end.getDate() - daysSinceMonday);
+  const yesterday = new Date(end.getFullYear(), end.getMonth(), end.getDate() - 1);
+
+  return [
+    { key: 'last-3-months', name: 'Last 3 months', from: threeMonthsAgo, to: end },
+    { key: 'current-month', name: 'Current month', from: monthStart, to: end },
+    { key: 'current-week', name: 'Current week', from: weekStart, to: end },
+    { key: 'yesterday', name: 'Yesterday', from: yesterday, to: yesterday },
+    { key: 'today', name: 'Today', from: end, to: end },
+  ].map(({ key, name, from, to }) => ({
+    key,
+    label: `${name} (${formatRangeDate(from)}${from.getTime() === to.getTime() ? '' : ` - ${formatRangeDate(to)}`})`,
+    from: toLocalIsoDate(from),
+    to: toLocalIsoDate(to),
+  }));
 }
 
 interface ActivityRoiRow {
@@ -61,6 +117,7 @@ interface AssessmentSessionRow {
     TaoCardComponent,
     TaoDataTableComponent,
     TaoEmptyStateComponent,
+    TaoInputComponent,
     TaoPageHeaderComponent,
     TaoSelectComponent,
   ],
@@ -72,20 +129,7 @@ export class RoiAnalysis implements OnInit {
   private readonly roiService = inject(RoiAnalysisService);
   private readonly candidateApplicationId = '01a27d26-6cdf-7831-8324-6393cc85a273';
 
-  readonly dateRanges: DateRangeOption[] = [
-    {
-      key: 'sample-period',
-      label: '15 Dec 2026 - 16 Dec 2026',
-      from: '2026-12-15',
-      to: '2026-12-16',
-    },
-    {
-      key: 'month-to-date',
-      label: '1 Dec 2026 - 16 Dec 2026',
-      from: '2026-12-01',
-      to: '2026-12-16',
-    },
-  ];
+  readonly dateRanges = createDateRanges(new Date());
   readonly selectedRange = new FormControl(this.dateRanges[0].key, { nonNullable: true });
   readonly rangeLabel = (option: DateRangeOption): string => option.label;
   readonly rangeValue = (option: DateRangeOption): string => option.key;
@@ -102,6 +146,18 @@ export class RoiAnalysis implements OnInit {
   readonly organization = signal<OrganizationRoiOverviewDTO | null>(null);
   readonly organizationLoading = signal(true);
   readonly organizationError = signal('');
+  readonly campaigns = signal<CampaignsRoiDTO[]>([]);
+  readonly campaignsLoading = signal(true);
+  readonly campaignsError = signal('');
+  readonly campaignSearch = signal('');
+  readonly selectedCampaignId = signal('');
+  readonly campaignDetail = signal<campaignOverviewRoiDTO | null>(null);
+  readonly campaignDetailLoading = signal(false);
+  readonly campaignDetailError = signal('');
+  readonly selectedCampaignControl = new FormControl('', { nonNullable: true });
+  readonly campaignOptionLabel = (campaign: CampaignsRoiDTO): string =>
+    `${campaign.campaignName} · ${campaign.referenceNumber}`;
+  readonly campaignOptionValue = (campaign: CampaignsRoiDTO): string => campaign.campaignId;
   readonly candidate = signal<CandidateRoiOverViewDTO | null>(null);
   readonly candidateUsage = signal<CandidateAiUsageItemDTO[]>([]);
   readonly candidateLoading = signal(true);
@@ -151,6 +207,53 @@ export class RoiAnalysis implements OnInit {
     ];
   });
 
+  readonly campaignComparisonMetrics = computed(() => {
+    const rows = this.campaigns();
+    const applications = rows.reduce((total, row) => total + row.candidateApplications, 0);
+    const hoursSaved = rows.reduce((total, row) => total + row.estimatedHoursSaved, 0);
+    const aiCost = rows.reduce((total, row) => total + row.aiExpenditure, 0);
+    const labourValue = rows.reduce((total, row) => total + row.labourValueSaved, 0);
+    const netValue = rows.reduce((total, row) => total + (row.estimatedNetValue ?? 0), 0);
+    return [
+      {
+        label: 'Active campaigns',
+        value: this.formatNumber(rows.length),
+        icon: 'work_outline',
+        tone: 'violet',
+      },
+      {
+        label: 'Total applications',
+        value: this.formatNumber(applications),
+        icon: 'groups',
+        tone: 'blue',
+      },
+      {
+        label: 'Total hours saved',
+        value: `${this.formatNumber(hoursSaved)} h`,
+        icon: 'schedule',
+        tone: 'green',
+      },
+      {
+        label: 'AI expenditure',
+        value: this.formatCurrency(aiCost),
+        icon: 'memory',
+        tone: 'amber',
+      },
+      {
+        label: 'Estimated ROI',
+        value: aiCost > 0 ? `${this.formatNumber((netValue / aiCost) * 100)}%` : 'Unavailable',
+        icon: 'trending_up',
+        tone: 'mint',
+      },
+    ];
+  });
+
+  readonly campaignActivityRows = computed(() =>
+    (this.campaignDetail()?.activities ?? []).map((activity, index) =>
+      this.toActivityRow(activity, index, this.campaignDetail()?.currencyCode),
+    ),
+  );
+
   readonly activityRows = computed(() =>
     (this.organization()?.activities ?? []).map((activity, index) =>
       this.toActivityRow(activity, index),
@@ -158,12 +261,96 @@ export class RoiAnalysis implements OnInit {
   );
 
   readonly activityColumns: TaoTableColumn<ActivityRoiRow>[] = [
-    { key: 'activity', label: 'Activity' },
-    { key: 'count', label: 'Count', align: 'right' },
-    { key: 'hoursSaved', label: 'Hours saved', align: 'right' },
-    { key: 'labourValue', label: 'Labour value', align: 'right' },
-    { key: 'aiCost', label: 'AI cost', align: 'right' },
+    { key: 'activity', label: 'Activity', width: '26%', wrap: true },
+    { key: 'count', label: 'Count', width: '12%', align: 'right', wrap: true },
+    { key: 'hoursSaved', label: 'Hours saved', width: '17%', align: 'right', wrap: true },
+    { key: 'labourValue', label: 'Labour value', width: '24%', align: 'right', wrap: true },
+    { key: 'aiCost', label: 'AI cost', width: '21%', align: 'right', wrap: true },
   ];
+
+  readonly campaignColumns: TaoTableColumn<CampaignsRoiDTO>[] = [
+    {
+      key: 'campaignName',
+      label: 'Campaign',
+      formatter: (value, row) => `${String(value)} · ${row.referenceNumber}`,
+    },
+    { key: 'candidateApplications', label: 'Applications', align: 'right' },
+    { key: 'resumesScreened', label: 'Screened', align: 'right' },
+    { key: 'recommendedCandidates', label: 'Recommended', align: 'right' },
+    { key: 'assessmentsEvaluated', label: 'Assessments', align: 'right' },
+    {
+      key: 'estimatedHoursSaved',
+      label: 'Hours saved',
+      align: 'right',
+      formatter: (value) => `${this.formatNumber(typeof value === 'number' ? value : null)} h`,
+    },
+    {
+      key: 'aiExpenditure',
+      label: 'AI cost',
+      align: 'right',
+      formatter: (value) => this.formatCurrency(typeof value === 'number' ? value : null),
+    },
+    {
+      key: 'estimatedNetValue',
+      label: 'Net value',
+      align: 'right',
+      formatter: (value) => this.formatCurrency(typeof value === 'number' ? value : null),
+    },
+    {
+      key: 'estimatedRoiPercentage',
+      label: 'ROI',
+      align: 'right',
+      formatter: (value) =>
+        typeof value === 'number' ? `${this.formatNumber(value)}%` : 'Unavailable',
+    },
+  ];
+
+  readonly campaignTable: TaoTableConfig = {
+    pageSize: 5,
+    pageSizeOptions: [5, 10, 25],
+    density: 'compact',
+    rowHover: true,
+    filterable: true,
+    showFirstLastButtons: true,
+  };
+
+  private readonly campaignProviderModelCell = viewChild<TemplateRef<unknown>>(
+    'campaignProviderModelCell',
+  );
+  private readonly campaignTokensCell = viewChild<TemplateRef<unknown>>('campaignTokensCell');
+
+  readonly campaignUsageColumns = computed<TaoTableColumn<CampaignAiUsageBreakdownDTO>[]>(() => [
+    { key: 'operation', label: 'Operation', width: '19%', wrap: true },
+    {
+      key: 'providerName',
+      label: 'Provider / model',
+      width: '40%',
+      type: 'custom',
+      template: this.campaignProviderModelCell(),
+      wrap: true,
+    },
+    {
+      key: 'totalTokens',
+      label: 'Tokens',
+      width: '22%',
+      type: 'custom',
+      template: this.campaignTokensCell(),
+      wrap: true,
+    },
+    {
+      key: 'aiExpenditure',
+      label: 'AI cost',
+      width: '19%',
+      align: 'right',
+      wrap: true,
+      formatter: (value) =>
+        this.formatCurrency(
+          typeof value === 'number' ? value : null,
+          this.campaignDetail()?.currencyCode,
+          6,
+        ),
+    },
+  ]);
 
   readonly usageColumns: TaoTableColumn<CandidateAiUsageItemDTO>[] = [
     { key: 'occurredAtUtc', label: 'Occurred at', width: '190px' },
@@ -278,6 +465,12 @@ export class RoiAnalysis implements OnInit {
   });
 
   ngOnInit(): void {
+    this.selectedCampaignControl.valueChanges
+      .pipe(distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .subscribe((campaignId) => {
+        this.selectedCampaignId.set(campaignId);
+        if (campaignId) this.loadCampaignDetail(campaignId);
+      });
     this.selectedRange.valueChanges
       .pipe(
         startWith(this.selectedRange.value),
@@ -289,6 +482,20 @@ export class RoiAnalysis implements OnInit {
 
   setTab(index: number): void {
     this.activeTab.set(index);
+    if (index === 2 && this.selectedCampaignId() && !this.campaignDetail()) {
+      this.loadCampaignDetail(this.selectedCampaignId());
+    }
+  }
+
+  setCampaignSearch(value: string): void {
+    this.campaignSearch.set(value);
+  }
+
+  openCampaignDetails(campaign: CampaignsRoiDTO): void {
+    this.selectedCampaignId.set(campaign.campaignId);
+    this.selectedCampaignControl.setValue(campaign.campaignId, { emitEvent: false });
+    this.activeTab.set(2);
+    this.loadCampaignDetail(campaign.campaignId);
   }
 
   setCandidateTab(index: number): void {
@@ -380,6 +587,29 @@ export class RoiAnalysis implements OnInit {
         error: (error: unknown) => this.organizationError.set(this.errorMessage(error)),
       });
 
+    this.campaigns.set([]);
+    this.campaignsError.set('');
+    this.campaignsLoading.set(true);
+    this.campaignDetail.set(null);
+    this.campaignDetailError.set('');
+    this.roiService
+      .getCampaignsRoiOverview(range.from, range.to)
+      .pipe(
+        finalize(() => this.campaignsLoading.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (rows) => {
+          this.campaigns.set(rows);
+          const selected =
+            rows.find((row) => row.campaignId === this.selectedCampaignId()) ?? rows[0];
+          this.selectedCampaignId.set(selected?.campaignId ?? '');
+          this.selectedCampaignControl.setValue(selected?.campaignId ?? '', { emitEvent: false });
+          if (this.activeTab() === 2 && selected) this.loadCampaignDetail(selected.campaignId);
+        },
+        error: (error: unknown) => this.campaignsError.set(this.errorMessage(error)),
+      });
+
     this.candidate.set(null);
     this.candidateUsage.set([]);
     this.candidateError.set('');
@@ -419,7 +649,7 @@ export class RoiAnalysis implements OnInit {
     return data.assessment.sessionsStarted > 0 ? 'Started' : 'Not started';
   }
 
-  private toActivityRow(value: unknown, index: number): ActivityRoiRow {
+  private toActivityRow(value: unknown, index: number, currency?: string): ActivityRoiRow {
     const record = this.asRecord(value);
     return {
       activity:
@@ -430,14 +660,33 @@ export class RoiAnalysis implements OnInit {
       labourValue: this.firstCurrency(
         record,
         ['labourValue', 'labourValueSaved'],
-        this.organization()?.currencyCode,
+        currency ?? this.organization()?.currencyCode,
       ),
       aiCost: this.firstCurrency(
         record,
         ['aiCost', 'aiExpenditure', 'estimatedCost'],
-        this.organization()?.currencyCode,
+        currency ?? this.organization()?.currencyCode,
       ),
     };
+  }
+
+  private loadCampaignDetail(campaignId: string): void {
+    const range =
+      this.dateRanges.find((option) => option.key === this.selectedRange.value) ??
+      this.dateRanges[0];
+    this.campaignDetail.set(null);
+    this.campaignDetailError.set('');
+    this.campaignDetailLoading.set(true);
+    this.roiService
+      .getCampaignRoiOverview(campaignId, range.from, range.to)
+      .pipe(
+        finalize(() => this.campaignDetailLoading.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (data) => this.campaignDetail.set(data),
+        error: (error: unknown) => this.campaignDetailError.set(this.errorMessage(error)),
+      });
   }
 
   private firstString(record: Record<string, unknown>, keys: string[]): string | null {
